@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ category|title }} – MyShop</title>
+  <link rel="stylesheet" href="{% static 'css/Fasion.css' %}">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">MyShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search {{ category|title }}...">
+      <button>Search</button>
+    </div>
+    <div class="cart">🛒 Cart</div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- Sidebar filters -->
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <div class="filter-section">
+        <h4>Category</h4>
+        <ul>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Kids</a></li>
+        </ul>
+      </div>
+      <div class="filter-section">
+        <h4>Price</h4>
+        <ul>
+          <li><a href="#">Under ₹500</a></li>
+          <li><a href="#">₹500 – ₹1000</a></li>
+          <li><a href="#">₹1000 & Above</a></li>
+        </ul>
+      </div>
+      <div class="filter-section">
+        <h4>Customer Reviews</h4>
+        <ul>
+          <li><a href="#">★★★★☆ & Up</a></li>
+          <li><a href="#">★★★☆☆ & Up</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Product listing -->
+    <section class="products">
+      <h2>{{ category|title }}</h2>
+      <div class="product-grid">
+        {% for product in products %}
+          <div class="product-card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p class="desc">{{ product.description|truncatechars:70 }}</p>
+            <p class="price">₹{{ product.price }}</p>
+            <a href="{% url 'add_to_cart' product.id %}" class="btn">Add to Cart</a>
+            <a href="{% url 'buy_now' product.id %}" class="Buy-Now-btn">Buy Now</a>
+          </div>
+        {% empty %}
+          <p>No products available in this category.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Profile</title>
+    <style>
+        body {
+            background-color: #f3f3f3;
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #232f3e;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .profile-container {
+            width: 90%;
+            max-width: 950px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px 40px;
+        }
+
+        .profile-header {
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .profile-header h2 {
+            color: #232f3e;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 20px;
+            margin-bottom: 25px;
+        }
+
+        .profile-info p {
+            font-size: 16px;
+            color: #333;
+            margin: 0;
+        }
+
+        .profile-info strong {
+            color: #111;
+        }
+
+        .btn-manage {
+            background-color: #ff9900;
+            color: #111;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-manage:hover {
+            background-color: #f3a847;
+        }
+
+        .product-section {
+            margin-top: 40px;
+        }
+
+        .product-section h3 {
+            color: #232f3e;
+            margin-bottom: 15px;
+            font-size: 22px;
+            border-left: 5px solid #ff9900;
+            padding-left: 10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .product-card h4 {
+            font-size: 18px;
+            color: #111;
+            margin-bottom: 5px;
+        }
+
+        .product-card p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .no-products {
+            text-align: center;
+            color: #777;
+            font-size: 16px;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .profile-info {
+                grid-template-columns: 1fr;
+            }
+            .product-card img {
+                height: 150px;
+            }
+            .profile-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>Amazon Clone</h1>
+        <div>
+            <a href="{% url 'seller_profile' %}">Profile</a>
+            <a href="{% url 'manage-products' %}">Manage Products</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <h2>Seller Profile</h2>
+            <p>Welcome back, <strong>{{ seller.username }}</strong> 👋</p>
+        </div>
+
+        <div class="profile-info">
+            <p><strong>Email:</strong> {{ seller.email }}</p>
+            <p><strong>Role:</strong> {{ seller.role|title }}</p>
+            <p><strong>Total Products Added:</strong> {{ total_products }}</p>
+            <p><strong>Joined:</strong> {{ seller.date_joined|date:"d M Y" }}</p>
+        </div>
+
+        <a href="{% url 'manage-products' %}" class="btn-manage">🛠 Manage My Products</a>
+
+        <div class="product-section">
+            <h3>Your Products</h3>
+
+            {% if products %}
+                <div class="product-grid">
+                    {% for product in products %}
+                        <div class="product-card">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <img src="https://via.placeholder.com/200x180?text=No+Image" alt="No Image">
+                            {% endif %}
+                            <h4>{{ product.name }}</h4>
+                            <p>₹{{ product.price }}</p>
+                            <small>{{ product.category }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-products">
+                    <p>You haven’t added any products yet. <br>
+                    <a href="{% url 'manage-products' %}" class="btn-manage" style="margin-top:10px;">Add Products</a></p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+    

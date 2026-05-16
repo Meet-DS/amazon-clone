@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronics Store | Amazon Clone</title>
+    <link rel="stylesheet" href="{% static 'css/electronicss.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    
+        <nav class="sub-nav">
+            <a href="#" class="active">Electronics</a>
+            <a href="#">Laptops & PCs</a>
+            <a href="#">Smartphones</a>
+            <a href="#">Gaming</a>
+            <a href="#">Home Appliances</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>Filter by Category</h3>
+            <ul>
+                <li><a href="#">All Electronics</a></li>
+                <li><a href="#">Headphones (12)</a></li>
+                <li><a href="#">Laptops (8)</a></li>
+                <li><a href="#">Smartwatches (5)</a></li>
+                <li><a href="#">Cameras (3)</a></li>
+            </ul>
+
+            <h3>Price Range</h3>
+            <div class="price-filter">
+                <input type="range" min="1000" max="100000" step="1000">
+                <p>₹1,000 - ₹1,00,000</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1>Electronics Deals & Offers</h1>
+            <p class="listing-info">Displaying 1-12 of 35 results</p>
+
+            <section class="products">
+                <h2>Featured Electronics</h2> 
+                <div class="product-grid">
+                    
+                    {% for product in products %}
+                      <div class="product-card">
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        <h3>{{ product.name }}</h3>
+                        <p class="desc">{{ product.description|truncatechars:80 }}</p>
+                        <p class="price">₹{{ product.price }}</p>
+                        <div class="card-actions">
+                            <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn corporate-btn">Add to Cart</a>
+                            <a href="{% url 'buy_now' product.id %}" class="buy-now-btn corporate-btn primary-btn">Buy Now</a>
+                        </div>
+                      </div>
+                    {% empty %}
+                      <p>No products available at the moment. Try adjusting your filters.</p>
+                    {% endfor %}
+
+                    <div class="product-card placeholder">
+                        
+
+[Image of a Modern Laptop]
+
+                        <h3>UltraBook Pro 14</h3>
+                        <p class="desc">High-performance laptop with M2 chip and 16GB RAM for creators.</p>
+                        <p class="price">₹79,999</p>
+                        <div class="card-actions">
+                            <button class="add-to-cart-btn corporate-btn">Add to Cart</button>
+                            <button class="buy-now-btn corporate-btn primary-btn">Buy Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card placeholder">
+                        
+                        <h3>Noise Cancelling X</h3>
+                        <p class="desc">Immersive audio experience with 30 hours of playback and deep bass.</p>
+                        <p class="price">₹9,999</p>
+                        <div class="card-actions">
+                            <button class="add-to-cart-btn corporate-btn">Add to Cart</button>
+                            <button class="buy-now-btn corporate-btn primary-btn">Buy Now</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            </main>
+    </div>
+</body>
+</html>

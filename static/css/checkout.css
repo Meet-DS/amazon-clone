@@ -1,0 +1,245 @@
+/* ================================
+   Global Reset & Fonts
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+  background-color: #f0f3f8;
+  color: #222;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 10px;
+}
+
+/* ================================
+   Main Container
+================================ */
+.checkout-container {
+  width: 100%;
+  max-width: 850px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* ================================
+   Header Section
+================================ */
+.header {
+  background: linear-gradient(135deg, #0077ff, #0056d6);
+  color: #fff;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.header h1 {
+  font-size: 1.9rem;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.order-total {
+  display: inline-block;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* ================================
+   Address Section
+================================ */
+.address-section {
+  padding: 30px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+section h2 {
+  font-size: 1.3rem;
+  color: #111;
+  margin-bottom: 18px;
+  border-left: 4px solid #007bff;
+  padding-left: 10px;
+}
+
+.address-form label {
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.address-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d0d7e2;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.address-form input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+.save-btn {
+  display: inline-block;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.save-btn:hover {
+  background: #005dc5;
+}
+
+/* ================================
+   Payment Section
+================================ */
+.payment-section {
+  padding: 30px;
+  border-bottom: 1px solid #e9ecef;
+  background-color: #fafbfc;
+}
+
+.payment-option {
+  background-color: #f6f8fa;
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.payment-option label {
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.payment-option select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d0d7e2;
+  border-radius: 5px;
+  background-color: #fff;
+  font-size: 0.95rem;
+}
+
+.payment-option .note {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* ================================
+   Summary Section
+================================ */
+.summary {
+  padding: 30px;
+  background-color: #f9fafa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.summary p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.summary strong {
+  color: #000;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* ================================
+   Footer / Payment Buttons
+================================ */
+.footer {
+  text-align: center;
+  padding: 25px;
+}
+
+.pay-btn {
+  background: #28a745;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.pay-btn:hover {
+  background: #1e7e34;
+  transform: scale(1.03);
+}
+
+.continue-btn {
+  display: inline-block;
+  margin-top: 14px;
+  color: #007bff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.continue-btn:hover {
+  color: #0056b3;
+}
+
+.terms {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.terms a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.terms a:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   Responsive Design
+================================ */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .checkout-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .header h1 {
+    font-size: 1.6rem;
+  }
+
+  .save-btn,
+  .pay-btn {
+    width: 100%;
+  }
+}

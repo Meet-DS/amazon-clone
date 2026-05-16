@@ -1,0 +1,143 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+.navbar {
+    background: #131921;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-link {
+    color: #ff9900;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.page-title {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    margin-bottom: 20px;
+}
+
+.page-title h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 150px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.product-card h3 {
+    font-size: 1rem;
+    margin: 5px 0;
+}
+
+.price {
+    color: #B12704;
+    font-size: 1.2rem;
+    margin: 5px 0;
+}
+
+.desc {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.rating {
+    color: #ffa41c;
+    margin-bottom: 10px;
+}
+
+.btn-cart {
+    background: #ff9900;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cart:hover {
+    background: #e68a00;
+}
+
+/* Add to Cart Button */
+.add-to-cart-btn {
+  display: inline-block;
+  background-color: #f0c14b; /* Amazon yellow */
+  border: 1px solid #a88734;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #111;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin: 5px 0;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #ddb347;
+  transform: scale(1.05);
+}
+
+.add-to-cart-btn:active {
+  background-color: #c89411;
+  transform: scale(0.97);
+}
+
+/* Buy Now Button */
+.buy-now-btn {
+  display: inline-block;
+  background-color: #ffa41c; /* Amazon orange */
+  border: 1px solid #e47911;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin: 5px 0;
+}
+
+.buy-now-btn:hover {
+  background-color: #f08804;
+  transform: scale(1.05);
+}
+
+.buy-now-btn:active {
+  background-color: #d97806;
+  transform: scale(0.97);
+}

@@ -1,0 +1,274 @@
+/* Custom CSS Variables - Easy to change the site's whole theme! */
+:root {
+    --primary-color: #e44d26; /* A warm, inviting retail red/orange (like a brand color) */
+    --secondary-color: #495057; /* Dark grey for secure text/labels */
+    --background-color: lightblue; /* NEW: Soft light yellow for a brighter background */
+    --container-bg: lightyellow; /* Pure white for the main content box */
+    --border-color: #067df3; /* Light, subtle border */
+    --shadow-light: 0 1px 3px rgba(247, 244, 244, 0.05);
+    --shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* * 1. Global & Body Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color); /* The clean, secure background */
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.checkout-container {
+    width: 100%;
+    max-width: 1100px; /* Wider container for the two-column layout */
+    background-color: var(--container-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-medium);
+    display: flex; /* Start of the two-column magic */
+    flex-wrap: wrap; /* Allows columns to stack on mobile */
+    min-height: 600px;
+    overflow: hidden; /* Contains the rounded corners */
+}
+
+/* * 2. Header and Typography */
+.header {
+    width: 100%; /* Header spans full width */
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header h1 {
+    text-align: left;
+    color: var(--secondary-color);
+    font-size: 1.8em;
+    font-weight: 300; /* Lighter font weight for a modern look */
+}
+
+h2 {
+    color: var(--secondary-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    font-weight: 600;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* * 3. Main Content Columns */
+.address-section, .payment-section {
+    padding: 30px;
+}
+
+.address-section {
+    flex: 2; /* Takes up 2/3 of the width */
+    border-right: 1px solid var(--border-color);
+}
+
+.payment-section {
+    flex: 1; /* Takes up 1/3 of the width */
+    background-color: #fcfcfc; /* Very slight different shade for the sidebar */
+}
+
+/* * 4. Form & Input Fields */
+.address-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two fields per row */
+    gap: 15px 30px;
+}
+
+.address-form > * {
+    /* Full Name and Address 1 & City/State/Zip need their own special layout */
+    grid-column: span 1;
+}
+
+/* Make Full Name and Street Address 1 span the full width */
+.address-form label:nth-child(1),
+.address-form input:nth-child(2),
+.address-form label:nth-child(5),
+.address-form input:nth-child(6) {
+    grid-column: span 2;
+}
+
+.address-form label {
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.address-form input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-size: 1em;
+    background-color: #fdfdfd;
+}
+
+.address-form input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(228, 77, 38, 0.2); /* Ring focus effect */
+    outline: none;
+}
+
+/* * 5. Payment Options */
+.payment-option {
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    transition: all 0.2s;
+    cursor: pointer;
+    background-color: var(--container-bg);
+}
+
+.payment-option:hover {
+    border-color: #adb5bd;
+}
+
+/* Highlight the selected option */
+.payment-option input[type="radio"]:checked + label {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.payment-option input[type="radio"]:checked {
+    accent-color: var(--primary-color);
+}
+
+.payment-option label {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.payment-option input[type="radio"] {
+    margin-right: 15px;
+    /* Hide the ugly default radio button slightly */
+    transform: scale(1.1); 
+}
+
+.payment-option select {
+    width: calc(100% - 30px); /* Adjust width to fit nicely */
+    padding: 10px;
+    margin-top: 10px;
+    margin-left: 30px; /* Align under the radio button */
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* * 6. Order Summary */
+.summary {
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
+    background-color: #f1f3f5; /* Distinct background for the summary */
+    border: 1px solid var(--border-color);
+}
+
+.summary h2 {
+    border-bottom: 1px solid #ced4da;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+}
+
+.summary p {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 0.95em;
+    color: var(--secondary-color);
+}
+
+.summary p strong {
+    font-size: 1.3em;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* * 7. Footer & Action Buttons */
+.footer {
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+}
+
+.pay-btn, .continue-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.pay-btn {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 5px 10px rgba(228, 77, 38, 0.3);
+}
+
+.pay-btn:hover {
+    background-color: #c43c1d;
+    transform: translateY(-2px); /* Lifts the button */
+    box-shadow: 0 7px 15px rgba(228, 77, 38, 0.4);
+}
+
+.continue-btn {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border-color: #ced4da;
+}
+
+.continue-btn:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.terms {
+    font-size: 0.8em;
+    color: #868e96;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.terms a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.terms a:hover {
+    text-decoration: underline;
+}
+
+/* * 8. Media Queries for Mobile Responsiveness */
+@media (max-width: 900px) {
+    .checkout-container {
+        flex-direction: column; /* Stack the columns vertically */
+        box-shadow: none; /* Less aggressive shadow on mobile */
+        border-radius: 0;
+    }
+    
+    .address-section {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .address-form {
+        grid-template-columns: 1fr; /* Single column layout for all fields */
+        gap: 15px;
+    }
+
+    .address-form > * {
+        grid-column: span 1 !important; /* Force all fields to span 1 column */
+    }
+}

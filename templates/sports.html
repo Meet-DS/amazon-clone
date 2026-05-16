@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Gear & Apparel | GearUp</title>
+    <link rel="stylesheet" href="{% static 'css/sports.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="sports-hero-header">
+        <div class="header-overlay">
+            <h1>Elevate Your Game.</h1>
+            <p>Shop the latest in running, training, and outdoor equipment.</p>
+            <a href="#products-section" class="shop-now-btn">Shop New Arrivals <i class="fas fa-chevron-right"></i></a>
+        </div>
+        </header>
+
+    <div class="container">
+        
+        <aside class="filter-sidebar">
+            <div class="filter-box">
+                <h3>Shop By Sport</h3>
+                <ul class="sport-list">
+                    <li><a href="#"><i class="fas fa-running"></i> Running</a></li>
+                    <li><a href="#"><i class="fas fa-basketball-ball"></i> Basketball</a></li>
+                    <li><a href="#"><i class="fas fa-dumbbell"></i> Training & Gym</a></li>
+                    <li><a href="#"><i class="fas fa-biking"></i> Cycling</a></li>
+                    <li><a href="#"><i class="fas fa-futbol"></i> Football</a></li>
+                </ul>
+            </div>
+            
+            <div class="filter-box">
+                <h3>Price Range</h3>
+                <input type="range" min="500" max="50000" step="100" class="price-slider">
+                <p>₹500 - ₹50,000</p>
+            </div>
+        </aside>
+
+        <main class="main-content" id="products-section">
+            <h2 class="section-title">Essential Sports Gear</h2>
+            
+            <section class="products">
+                <div class="product-grid">
+                    
+                    {% for product in products %}
+                      <div class="product-card">
+                        <div class="tag sale-tag">20% OFF</div>
+                        <div class="image-wrapper">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="card-details">
+                            <h3>{{ product.name }}</h3>
+                            <p class="desc">{{ product.description|truncatechars:80 }}</p>
+                            <p class="price">₹{{ product.price }}</p>
+                            <div class="card-actions">
+                                <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn btn-action">Add to Cart</a>
+                                <a href="{% url 'buy_now' product.id %}" class="buy-now-btn btn-secondary">Buy Now</a>
+                            </div>
+                        </div>
+                      </div>
+                    {% empty %}
+                      <p class="no-results">No sports products available at the moment.</p>
+                    {% endfor %}
+
+                    <div class="product-card placeholder">
+                        <div class="tag new-tag">New</div>
+                        <div class="image-wrapper">[Image of running shoe]</div>
+                        <div class="card-details">
+                            <h3>Pro-Performance Running Shoe</h3>
+                            <p class="desc">Lightweight, high-cushion runner for long distances and training.</p>
+                            <p class="price">₹7,999</p>
+                            <div class="card-actions">
+                                <button class="add-to-cart-btn btn-action">Add to Cart</button>
+                                <button class="buy-now-btn btn-secondary">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

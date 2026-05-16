@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Laptops – MyShop</title>
+  <link rel="stylesheet" href="{% static 'css/leptops.css' %}">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">MyShop</div>
+    <div class="search-box">
+      <input type="text" placeholder="Search Laptops...">
+      <button>Search</button>
+    </div>
+    <div class="cart">💻 Cart</div>
+  </header>
+
+  <main class="main-container">
+    <!-- Sidebar filters -->
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <ul>
+        <li><a href="#">Gaming Laptops</a></li>
+        <li><a href="#">Ultrabooks</a></li>
+        <li><a href="#">Business Laptops</a></li>
+        <li><a href="#">2-in-1 Convertible</a></li>
+        <li><a href="#">Price: Under ₹50,000</a></li>
+      </ul>
+    </aside>
+
+    <!-- Product listing -->
+    <section class="products">
+      <h2>Laptops</h2>
+      <div class="product-grid">
+        {% for product in products %}
+          <div class="product-card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p class="desc">{{ product.description|truncatechars:80 }}</p>
+            <p class="price">₹{{ product.price }}</p>
+            <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn">Add to Cart</a>
+            <a href="{% url 'buy_now' product.id %}" class="Buy-Now-btn">Buy Now</a>
+          </div>
+        {% empty %}
+          <p>No laptops available at the moment.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchenware & Appliances | Home Goods Store</title>
+    <link rel="stylesheet" href="{% static 'css/kitchen.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="kitchen-hero-header">
+        <div class="header-overlay">
+            <h1>Upgrade Your Kitchen.</h1>
+            <p>Shop smart appliances, durable cookware, and innovative gadgets.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <aside class="filter-sidebar">
+            <h1>Kitchen & Dining</h1>
+            
+            <div class="filter-box">
+                <h3>Category</h3>
+                <ul>
+                    <li><input type="checkbox"> Small Appliances</li>
+                    <li><input type="checkbox"> Cookware Sets</li>
+                    <li><input type="checkbox"> Bakeware</li>
+                    <li><input type="checkbox"> Dining & Serveware</li>
+                </ul>
+            </div>
+            
+            <div class="filter-box">
+                <h3>Material</h3>
+                <ul>
+                    <li><input type="checkbox"> Stainless Steel</li>
+                    <li><input type="checkbox"> Cast Iron</li>
+                    <li><input type="checkbox"> Non-Stick</li>
+                    <li><input type="checkbox"> Ceramic</li>
+                </ul>
+            </div>
+            
+            <div class="filter-box">
+                <h3>Price Range</h3>
+                <p>₹500 - ₹30,000</p>
+                <input type="range" min="500" max="30000" step="500" class="price-slider">
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h2 class="section-title">Essential Cookware & Appliances</h2>
+            
+            <section class="products">
+                <div class="product-grid">
+                    
+                    {% for product in products %}
+                      <div class="product-card">
+                        <div class="tag new-tag">Best Deal</div>
+                        <div class="image-wrapper">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="card-details">
+                            <h3>{{ product.name }}</h3>
+                            <p class="desc">{{ product.description|truncatechars:80 }}</p>
+                            <p class="price">₹{{ product.price }}</p>
+                            <div class="card-actions">
+                                <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn btn-primary-kitchen">Add to Cart</a>
+                                <a href="{% url 'buy_now' product.id %}" class="buy-now-btn btn-secondary-kitchen">View Product</a>
+                            </div>
+                        </div>
+                      </div>
+                    {% empty %}
+                      <p class="no-results">No kitchen products available at the moment.</p>
+                    {% endfor %}
+
+                    <div class="product-card placeholder">
+                        <div class="tag new-tag">New</div>
+                        <div class="image-wrapper">[Image of a stand mixer]</div>
+                        <div class="card-details">
+                            <h3>High-Power Stand Mixer (5L)</h3>
+                            <p class="desc">10 speed settings, large stainless steel bowl. Perfect for baking.</p>
+                            <p class="price">₹12,500</p>
+                            <div class="card-actions">
+                                <button class="add-to-cart-btn btn-primary-kitchen">Add to Cart</button>
+                                <button class="buy-now-btn btn-secondary-kitchen">View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

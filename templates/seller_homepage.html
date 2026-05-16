@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Homepage</title>
+    <link rel="stylesheet" href="{% static 'css/sellerhomepages.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo" class="amazon-logo" style="height:30px; filter:brightness(0) invert(1);">
+        </div>
+        <nav>
+            <a href="{% url 'homepage'%}" class="button-box">DashBoard</a>
+            <a href="{% url 'manage-products'%}" class="button-box">Add New Product</a>
+            <a href="{% url 'seller_product_list'%}" class="button-box">View products</a>
+            <a href="{% url 'logout'%}" class="logout-btn">Logout</a>
+        </nav>
+    </header>
+
+    <section class="seller-info card">
+        <div class="profile-section">
+            {% if seller.profile_image %}
+                <img src="{{ seller.profile_image.url }}" alt="Seller Profile" class="profile-img" id="profilePreview">
+            {% else %}
+                <img src="https://via.placeholder.com/150/f0c36a/000000?text=SELLER" alt="Seller Profile" class="profile-img" id="profilePreview">
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" class="upload-form">
+                {% csrf_token %}
+                <label for="profileImage" class="upload-label">Change Image</label>
+                <input type="file" id="profileImage" name="profile_image" accept="image/*" class="upload-input" onchange="previewImage(event)">
+                
+                <button type="submit" name="clear_image" value="true" class="clear-image-btn">
+                    <i class="fas fa-trash-alt"></i> Remove Image
+                </button>
+                
+                <button type="submit" class="save-image-btn" style="display:none;">Save Change</button>
+            </form>
+        </div>
+
+        <div class="details">
+            <h2>{{ seller.name }}</h2>
+            <p>{{ seller.shop_description|default:"No description provided." }}</p>
+            <p><i class="fas fa-star" style="color:#ff9900;"></i> Rating: {{ seller.rating|default:"N/A" }}</p>
+            <p><i class="fas fa-dollar-sign" style="color:#007185;"></i> Total Sales: {{ seller.total_sales|default:"0" }}</p>
+        </div>
+    </section>
+
+    <section class="actions">
+        <h3>Quick Actions</h3>
+        </section>
+
+    <footer class="footer">
+        <p>&copy; {{ seller.shop_name|default:"Your Shop" }} | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Preview uploaded image before submitting
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function(){
+                const output = document.getElementById('profilePreview');
+                output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+            
+            // Optional: Show the save button when a file is selected
+            // document.querySelector('.save-image-btn').style.display = 'inline-block';
+        }
+    </script>
+</body>
+</html>

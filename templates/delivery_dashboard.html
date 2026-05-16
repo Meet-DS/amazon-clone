@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delivery Partner Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/delivery_dashboard.css' %}">
+</head>
+<body>
+  <h1>Welcome, {{ user.username }}</h1>
+  <h2>Your Assigned Deliveries</h2>
+
+  <table>
+    <tr>
+      <th>Order ID</th>
+      <th>Product</th>
+      <th>Status</th>
+      <th>Customer</th>
+      <th>Action</th>
+    </tr>
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.id }}</td>
+      <td>{{ order.product.name }}</td>
+      <td>{{ order.status }}</td>
+      <td>{{ order.user.username }}</td>
+      <td>
+        {% if order.status == "Confirmed" %}
+          <a href="{% url 'ship_order' order.id %}">Ship</a>
+        {% elif order.status == "Shipped" %}
+          <a href="{% url 'deliver_order' order.id %}">Deliver</a>
+        {% else %}
+          <span>—</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No deliveries assigned.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

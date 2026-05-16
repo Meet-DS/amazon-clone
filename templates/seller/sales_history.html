@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales History</title>
+    <link rel="stylesheet" href="{% static 'css/sales_history.css' %}">
+</head>
+<body>
+
+    <h2>📦 Sales History</h2>
+
+    <!-- SUMMARY BOX -->
+    <div class="summary-box">
+        <h3>Sales Summary</h3>
+        <ul>
+            <li><strong>Total Items Sold:</strong> {{ summary.total_quantity|default:0 }}</li>
+            <li><strong>Total Revenue:</strong> ₹{{ summary.total_revenue|default:0 }}</li>
+            <li><strong>Unique Products Sold:</strong> {{ summary.unique_products|default:0 }}</li>
+        </ul>
+    </div>
+
+    <!-- PRODUCT WISE SUMMARY -->
+    <h3>Product Wise Sales</h3>
+    <table class="summary-table">
+        <tr>
+            <th>Product</th>
+            <th>Units Sold</th>
+            <th>Total Revenue (₹)</th>
+        </tr>
+
+        {% for p in product_summary %}
+        <tr>
+            <td>{{ p.product__name }}</td>
+            <td>{{ p.units_sold }}</td>
+            <td>{{ p.revenue }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" class="no-data">No sales yet</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- FULL SALES TABLE -->
+    <h3>All Sold Items</h3>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price (₹)</th>
+            <th>Total (₹)</th>
+            <th>Order Date</th>
+        </tr>
+
+        {% for item in sold_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.price|floatformat:2|add:item.quantity }}</td>
+            <td>{{ item.order.created_at|date:"d M Y, h:i A" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="no-data">No results found</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

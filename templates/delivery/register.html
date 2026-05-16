@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Registration</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            width: 380px;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 5px rgba(78, 115, 223, 0.4);
+        }
+
+        button {
+            width: 100%;
+            background: #4e73df;
+            color: white;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Delivery Partner Register</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" required>
+
+            <label>Area Assigned</label>
+            <input type="text" name="area" required>
+
+            <label>Vehicle Number</label>
+            <input type="text" name="vehicle" required>
+
+            <button type="submit">Register</button>
+            <a href="{% url 'delivery_login' %}">Already have an account? Login</a>
+        </form>
+    </div>
+
+</body>
+</html>

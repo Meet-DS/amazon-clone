@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Beauty & Skincare | Elegance Store</title>
+    <link rel="stylesheet" href="{% static 'css/beauty.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="beauty-hero-header">
+        <div class="header-overlay">
+            <h1>Discover Your Glow.</h1>
+            <p>Curated collections of premium skincare and cosmetics.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <aside class="filter-sidebar">
+            <h1>Beauty Essentials</h1>
+            
+            <div class="filter-box">
+                <h3>Product Type</h3>
+                <ul>
+                    <li><input type="checkbox"> Serums & Oils</li>
+                    <li><input type="checkbox"> Moisturizers</li>
+                    <li><input type="checkbox"> Makeup (Base)</li>
+                    <li><input type="checkbox"> Hair Care</li>
+                </ul>
+            </div>
+            
+            <div class="filter-box">
+                <h3>Skin Type</h3>
+                <ul>
+                    <li><input type="checkbox"> Oily</li>
+                    <li><input type="checkbox"> Dry/Sensitive</li>
+                    <li><input type="checkbox"> Combination</li>
+                    <li><input type="checkbox"> Anti-Aging</li>
+                </ul>
+            </div>
+            
+            <div class="filter-box">
+                <h3>Price Range</h3>
+                <p>₹500 - ₹10,000</p>
+                <input type="range" min="500" max="10000" step="100" class="price-slider">
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h2 class="section-title">New Arrivals in Skincare</h2>
+            
+            <section class="products">
+                <div class="product-grid">
+                    
+                    {% for product in products %}
+                      <div class="product-card">
+                        <div class="tag luxury-tag">Premium</div>
+                        <div class="image-wrapper">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="card-details">
+                            <h3>{{ product.name }}</h3>
+                            <p class="desc">{{ product.description|truncatechars:80 }}</p>
+                            <p class="price">₹{{ product.price }}</p>
+                            <div class="card-actions">
+                                <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn btn-primary-beauty">Add to Bag</a>
+                                <a href="{% url 'buy_now' product.id %}" class="buy-now-btn btn-secondary-beauty">Quick View</a>
+                            </div>
+                        </div>
+                      </div>
+                    {% empty %}
+                      <p class="no-results">No beauty products available at the moment.</p>
+                    {% endfor %}
+
+                    <div class="product-card placeholder">
+                        <div class="tag luxury-tag">Best Seller</div>
+                        <div class="image-wrapper">[Image of a sleek bottle of serum]</div>
+                        <div class="card-details">
+                            <h3>Radiant Vitamin C Serum</h3>
+                            <p class="desc">Brightening formula with 15% pure Vitamin C and Hyaluronic Acid.</p>
+                            <p class="price">₹2,800</p>
+                            <div class="card-actions">
+                                <button class="add-to-cart-btn btn-primary-beauty">Add to Bag</button>
+                                <button class="buy-now-btn btn-secondary-beauty">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

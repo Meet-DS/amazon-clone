@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{% static 'css/myorders.css' %}">
+</head>
+<body>
+    <div class="orders-container">
+        <h1>🛒 My Orders</h1>
+
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                
+                <!-- Order Header -->
+                <div class="order-header">
+                    <!-- <span><strong>ID:</strong> #{{ order.id }}</span> -->
+                    <span class="status status-{{ order.status|lower }}">{{ order.status }}</span>
+                </div>
+                
+                <!-- Order Body -->
+                <div class="order-body">
+                    <div class="product-info">
+                        <div class="product-image-container">
+                            {% if order.product.image %}
+                                <img src="{{ order.product.image.url }}" alt="{{ order.product.name }}" class="product-thumbnail">
+                            {% else %}
+                                <img src="{% static 'images/no-image.png' %}" alt="No Image" class="product-thumbnail">
+                            {% endif %}
+                        </div>
+                        <div class="product-details">
+                            <p><strong>Product:</strong> {{ order.product.name }}</p>
+                            <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+                            <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+                            <p><strong>Payment:</strong> {{ order.payment_method }}</p>
+                            <p><strong>Date:</strong> {{ order.created_at|date:"M d, Y h:i A" }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Actions -->
+                <div class="order-actions">
+                    <a href="{% url 'order_tracking' order.id %}" class="btn-tracking">Track Order</a>
+                    <a href="{% url 'order_success' order.id %}" class="btn-view">View Details</a>
+                </div>
+
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>You haven’t placed any orders yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+/* --- 1. General & Layout Reset (Amazon Aesthetic) --- */
+:root {
+    --color-amazon-primary: #007185; /* Dark teal/blue for links */
+    --color-amazon-secondary: #ff9900; /* Distinct Amazon Orange for buttons */
+    --color-background-offwhite: #ffffff; /* Clean white background */
+    --color-text-dark: #111; /* Near black text */
+    --color-border-grey: #adb1b8;
+}
+
+body {
+    font-family: 'Amazon Ember', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Start content near the top */
+    background-color: #f7f7f7; /* Very light gray page background */
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-amazon-primary);
+    transition: color 0.2s;
+    font-size: 0.9em;
+}
+
+a:hover {
+    color: #c45500; /* Darker orange/brown hover */
+    text-decoration: underline;
+}
+
+/* --- 2. Page Heading (Outside the box) --- */
+.page-heading {
+    /* Amazon does not typically use a large heading outside the box. */
+    /* We'll make it the Amazon logo style for brand recognition. */
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--color-text-dark); 
+    margin-top: 20px;
+    margin-bottom: 0px; /* Space is managed by the form-container margin */
+    display: none; /* In true Amazon fashion, we'll hide the generic heading */
+}
+
+/* --- 3. Form Container & Styling --- */
+.form-container {
+    width: 100%;
+    max-width: 350px; /* Narrower for focus */
+    margin-top: 20px; 
+    margin-bottom: 20px;
+    padding: 20px 25px;
+    background-color: var(--color-background-offwhite);
+    border: 1px solid #ddd; /* Subtle border */
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); /* Very light shadow */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-top: 10px;
+    margin-bottom: 2px;
+    font-size: 0.9em;
+}
+
+input[type="text"], 
+input[type="email"], 
+input[type="password"] {
+    padding: 8px 10px;
+    border: 1px solid var(--color-border-grey);
+    border-radius: 3px;
+    font-size: 1em;
+    transition: border-color 0.1s, box-shadow 0.1s;
+    box-shadow: 0 0 0 0px rgba(255, 153, 0, 0.5); /* Pre-setting shadow */
+}
+
+input:focus {
+    border-color: #ff9900; /* Orange border on focus */
+    box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.2); /* Light orange focus ring */
+    outline: none;
+}
+
+/* Helper Text */
+small {
+    font-size: 0.7em;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+/* Submit Button (The famous Amazon Yellow/Orange) */
+button[type="submit"] {
+    background: linear-gradient(to bottom, #f7dfa5, #f0c14b); /* Gradient effect */
+    color: var(--color-text-dark);
+    padding: 10px 15px;
+    border: 1px solid #a88734;
+    border-radius: 3px;
+    font-size: 1em;
+    font-weight: 400;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+    transition: all 0.1s ease-in-out;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(to bottom, #f5d78e, #e8b13c);
+    border-color: #9c7e31;
+}
+
+/* Login Link */
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.85em;
+    color: var(--color-amazon-primary);
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+/* --- 4. Responsive/Footer Styles (For the line separating the links) --- */
+/* Amazon often has a line separating the button from the links/footer */
+.form-container + a.login-link { 
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    display: block;
+    text-align: center;
+    width: 350px;
+    max-width: 90%;
+}
+
+/* --- 5. Responsiveness --- */
+@media (max-width: 500px) {
+    .form-container {
+        max-width: 95%;
+        margin: 10px auto;
+        border: none;
+        box-shadow: none;
+    }
+    
+    body {
+        background-color: var(--color-background-offwhite);
+    }
+}

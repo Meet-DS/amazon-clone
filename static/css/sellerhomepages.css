@@ -1,0 +1,246 @@
+/* Color Variables based on Amazon's palette */
+:root {
+    --color-amazon-blue: #232f3e;       /* Primary Dark Navy */
+    --color-amazon-dark-blue: #131921;  /* Header/Footer Darkest Navy */
+    --color-amazon-orange: #ff9900;     /* Primary Action/Accent Orange */
+    --color-amazon-teal: #007185;       /* Link/Secondary Action Teal */
+    --color-background-light: #f3f3f3;  /* Light grey page background */
+    --color-background-white: #ffffff;  /* White card background */
+    --color-text-dark: #111;
+}
+
+body {
+    font-family: 'Amazon Ember', 'Inter', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background-light); 
+    color: var(--color-text-dark);
+    line-height: 1.6;
+}
+
+/* --- 1. Header and Navigation (All Buttons) --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: var(--color-amazon-dark-blue);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Note: Assuming you update your HTML to use the Amazon logo class 'amazon-logo' */
+.logo img {
+    height: 30px; 
+    filter: brightness(0) invert(1);
+}
+/* Fallback for text logo */
+.logo {
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+/* Styling for the Navigation links acting as buttons */
+.header nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    margin-left: 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+    font-weight: 500;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.header nav a:hover {
+    background-color: var(--color-amazon-blue);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Style for the Logout button */
+.header nav a[href*='logout'] {
+    background-color: #c00;
+    border: 1px solid transparent;
+}
+
+.header nav a[href*='logout']:hover {
+    background-color: #e55;
+}
+
+
+/* --- 2. Main Content & Cards --- */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card, .seller-info { /* Apply card styles to seller-info section */
+    background-color: var(--color-background-white); 
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+}
+
+/* --- 3. Seller Info Section --- */
+.seller-info {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--color-amazon-yellow);
+    box-shadow: 0 0 0 7px rgba(240, 195, 106, 0.4);
+}
+
+.upload-form {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.upload-label {
+    /* 'Change Image' Button */
+    display: inline-block;
+    cursor: pointer;
+    background-color: var(--color-amazon-teal);
+    color: var(--color-background-white);
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-weight: 600;
+    border: none;
+    transition: background-color 0.2s;
+    font-size: 0.9em;
+}
+
+.upload-label:hover {
+    background-color: #008c9d;
+}
+
+.upload-input {
+    display: none;
+}
+
+.details h2 {
+    color: var(--color-amazon-blue);
+    margin-top: 0;
+    font-size: 1.8em;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #eee;
+}
+
+.details p {
+    font-size: 1.1em;
+    margin: 10px 0;
+}
+
+/* Note: Added icon styles for better visual separation, assuming Font Awesome is used */
+.details p:before { 
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-right: 8px;
+    font-size: 1.1em;
+}
+
+.details p:nth-child(2):before { /* Targeting the Rating line */
+    content: "\f005"; /* Star icon */
+    color: var(--color-amazon-orange);
+}
+
+.details p:nth-child(3):before { /* Targeting the Sales line */
+    content: "\f155"; /* Dollar sign icon */
+    color: var(--color-amazon-teal);
+}
+
+
+/* --- 4. Quick Actions Section --- */
+.actions h3 {
+    font-size: 1.6em;
+    color: var(--color-amazon-dark-blue);
+    border-bottom: 4px solid var(--color-amazon-orange);
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Note: Assuming Quick Actions are placed in a grid structure */
+.quick-action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.action-card {
+    padding: 25px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-left: 6px solid var(--color-amazon-teal); 
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Note: Placeholder for Quick Action links if you add them later */
+.action-link {
+    display: inline-block;
+    color: var(--color-amazon-teal);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.action-link:hover {
+    color: var(--color-amazon-orange);
+    text-decoration: underline;
+}
+
+/* --- 5. Footer --- */
+.footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    background-color: var(--color-amazon-dark-blue);
+    color: white;
+    font-size: 1em;
+}
+
+/* --- 6. Responsiveness --- */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        padding: 15px 10px;
+    }
+
+    .header nav {
+        margin-top: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .header nav a {
+        margin: 5px 8px;
+        padding: 6px 10px;
+        font-size: 0.85em;
+    }
+
+    .seller-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+}

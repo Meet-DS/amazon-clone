@@ -1,0 +1,217 @@
+/* Basic Reset and Variables */
+:root {
+    /* NEW Color Palette: Minimalist Corporate (Blue & Gray) */
+    --primary-blue: #007bff;        /* Strong Blue for accents/buttons */
+    --primary-dark: #0056b3;        /* Darker blue for hover */
+    --background-light: #f8f9fa;    /* Very light gray background */
+    --background-card: #ffffff;     /* White card background */
+    --text-dark: #343a40;           /* Dark gray text */
+    --text-muted: #6c757d;          /* Medium gray for subtle text */
+    --border-color: #dee2e6;        /* Light border */
+    --card-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* Subtle shadow */
+    --success-color: #28a745;       /* Green for success */
+    --error-color: #dc3545;         /* Red for errors */
+}
+
+/* ... (Keep your global body, header, and sidebar styles here, 
+    but update the color variables to match the ones above) ... */
+
+/* Header H1 (if using dark header background) */
+.profile-header h1 {
+    color: white; 
+    /* If you keep the header background white, change this to var(--text-dark) */
+}
+
+/* Sidebar Navigation Updates */
+.profile-nav li a:hover {
+    background-color: var(--background-light);
+    color: var(--primary-blue);
+}
+
+.profile-nav li.active a {
+    background-color: var(--primary-blue); 
+    color: white;
+    font-weight: 600;
+    border-left: 5px solid var(--primary-dark); 
+    padding-left: 20px;
+}
+
+/* Sidebar Avatar */
+.avatar {
+    border: 3px solid var(--primary-blue); 
+}
+
+/* Main Content Title */
+.corporate-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+    font-weight: 500;
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+/* --- Section Card Styling --- */
+.security-card {
+    background-color: var(--background-card);
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 25px;
+}
+
+.security-card h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.section-divider {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+/* --- Image Section --- */
+.profile-picture-section {
+    text-align: center;
+}
+
+.minimal-avatar {
+    width: 100px;       
+    height: 100px;
+    margin: 0 auto 20px;
+    display: block;
+    border: 4px solid var(--primary-blue);
+}
+
+.form-field-upload {
+    margin-bottom: 20px;
+}
+
+/* --- Forms (Personal Details & Password) --- */
+.corporate-form {
+    padding-top: 10px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-field {
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.form-row .form-field {
+    margin-bottom: 0; /* Handled by form-row */
+}
+
+.form-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-field input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Focus glow */
+    outline: none;
+}
+
+/* --- Buttons --- */
+.corporate-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.save-btn {
+    background-color: var(--success-color); /* Green for save actions */
+    color: white;
+}
+
+.save-btn:hover {
+    background-color: #1e7e34;
+}
+
+/* --- Errors and Messages --- */
+
+/* Django Messages List */
+.messages-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.messages-list .message {
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.messages-list .success {
+    background-color: #d4edda;
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.messages-list .error {
+    background-color: #f8d7da;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+/* Error Summaries (Non-field errors) */
+.error-summary {
+    padding: 10px 15px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    background-color: #f8d7da;
+    border: 1px solid var(--error-color);
+    border-radius: 4px;
+    color: var(--error-color);
+    font-size: 14px;
+}
+
+.field-error-text {
+    display: block;
+    color: var(--error-color);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ... (Keep the rest of the dashboard/order/card-grid styling 
+    using the new Blue/Gray variables) ... */

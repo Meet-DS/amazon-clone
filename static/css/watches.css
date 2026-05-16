@@ -1,0 +1,306 @@
+/* --- 1. General & Layout Reset (Jewelry Box Aesthetic) --- */
+body {
+    font-family: 'Segoe UI', 'Inter', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* CHANGED BACKGROUND: Deep charcoal gray for a premium, display-case look */
+    background-color: #36454F; 
+    color: #ecf0f1; 
+    min-height: 100vh;
+    
+    /* Next Level: Setting up the main layout via body */
+    max-width: 1300px; /* Consistent max width */
+    margin: 35px auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Sidebar | Products */
+    gap: 40px;
+}
+
+a {
+    text-decoration: none;
+    color: #00bcd4; /* Cyan/Electric Blue for links */
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #4dd0e1;
+}
+
+h1, h2, h3, h4 {
+    color: #ecf0f1; 
+    margin-top: 0;
+}
+
+/* --- 2. Header (Styles kept for future consistency) --- */
+/* Your HTML is missing the header, but these styles ensure design consistency */
+.header {
+    /* Since body is the main grid, this header needs to be outside the body grid or handled via a wrapper */
+    /* If you add the header back, place it OUTSIDE the body grid to span full width */
+    background-color: #34495e; 
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 800;
+    color: #00bcd4;
+}
+
+
+
+.cart {
+    font-weight: 600;
+    color: #00bcd4;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 1.2em;
+}
+
+/* --- 3. Sidebar Filters (ASIDE) --- */
+.sidebar {
+    padding: 25px;
+    background-color: #34495e; /* Dark sidebar background */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    
+    /* Make the sidebar sticky within the body grid area */
+    position: sticky;
+    top: 35px; /* Stick offset from the top of the viewport */
+    height: fit-content;
+}
+
+.sidebar h3 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #00bcd4; 
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.sidebar li {
+    margin-bottom: 10px;
+}
+
+.sidebar a, .sidebar label {
+    display: block;
+    padding: 8px 12px;
+    color: #ecf0f1;
+    border-radius: 6px;
+    background-color: transparent;
+    font-size: 0.95em;
+    cursor: pointer;
+}
+
+.sidebar a:hover, .sidebar label:hover {
+    background-color: #2c3e50; 
+    color: #00bcd4;
+    font-weight: 500;
+}
+
+/* Checkboxes and Labels */
+.sidebar label {
+    display: flex; /* Align checkbox and text */
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+}
+
+.sidebar input[type="checkbox"] {
+    margin-right: 8px;
+    accent-color: #00bcd4;
+    transform: scale(1.1);
+}
+
+/* Customer Review Star Style */
+.sidebar h3 + .colors + h3 + * { /* Targeting the stars after the band colour div */
+    display: block;
+    padding: 8px 12px;
+    font-size: 1.2em;
+    color: #ffc107; /* Gold color for stars */
+}
+
+/* Color Swatches */
+.colors {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 25px;
+}
+
+.colors span {
+    display: block;
+    width: 25px; /* Slightly larger swatches */
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 0 2px #ecf0f1 inset; 
+    transition: transform 0.1s;
+}
+
+.colors span:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 3px #00bcd4; 
+}
+
+/* --- 4. Product Listing Area (SECTION) --- */
+.products h2 {
+    font-size: 2.5em;
+    font-weight: 300; 
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #00bcd4; 
+    color: #ecf0f1;
+}
+
+/* Internal Grid for Product Cards */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* --- 5. Individual Product Card --- */
+.product-card {
+    background-color: white; 
+    color: #333;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px) scale(1.02); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid #00bcd4; 
+}
+
+.product-card img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.product-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+    flex-grow: 1; 
+    color: #34495e;
+}
+
+.product-card .desc {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+.product-card .price {
+    font-size: 1.8em;
+    color: #e74c3c; 
+    font-weight: 700;
+    margin: 15px 0 25px 0;
+}
+
+/* --- 6. Action Buttons --- */
+.add-to-cart-btn, .Buy-Now-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 0;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.add-to-cart-btn {
+    background-color: #00bcd4; 
+    color: #2c3e50;
+    border: 1px solid #00bcd4;
+    margin-bottom: 10px;
+    margin-top: auto;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #4dd0e1;
+    transform: translateY(-2px);
+}
+
+.Buy-Now-btn {
+    background-color: #2ecc71; 
+    color: white;
+    border: 1px solid #2ecc71;
+    margin-bottom: 0;
+}
+
+.Buy-Now-btn:hover {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+}
+
+/* --- 7. Responsiveness --- */
+@media (max-width: 1000px) {
+    body {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+        margin: 20px auto;
+    }
+    
+    .sidebar {
+        order: -1; 
+        position: static; 
+        padding: 20px;
+    }
+
+    /* Horizontal filter list for mobile */
+    .sidebar ul, .sidebar .colors, .sidebar label {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-start;
+    }
+    
+    .sidebar ul {
+        padding-bottom: 10px;
+        border-bottom: 1px solid #2c3e50;
+    }
+    
+    .sidebar li {
+        margin-bottom: 0;
+    }
+
+    .sidebar a {
+        padding: 8px 15px;
+        font-size: 0.9em;
+        white-space: nowrap;
+        border: 1px solid #2c3e50;
+    }
+}
+
+@media (max-width: 650px) {
+    .product-grid {
+        grid-template-columns: 1fr 1fr; 
+        gap: 15px;
+    }
+    .product-card {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buy Now - {{ product.name }}</title>
+  <link rel="stylesheet" href="{% static 'css/buynow.css' %}">
+</head>
+<body>
+
+<div class="buy-page-container">
+
+  <!-- PRODUCT SECTION -->
+  <div class="product-section">
+    <h2>Product Details</h2>
+    <div class="product-card">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description|truncatewords:20 }}</p>
+        <p><strong>Price:</strong> ₹{{ product.price }}</p>
+        <p><strong>Quantity:</strong> 1</p>
+        <p><strong>Total:</strong> ₹{{ product.price }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADDRESS FORM -->
+  <div class="address-section">
+    <h2>Shipping Address</h2>
+
+    <form method="POST" action="{% url 'buy_now' product.id %}">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="full_name" value="{{ address.full_name|default:user.username }}" required>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" name="phone_number" value="{{ address.phone_number|default:'' }}" required>
+      </div>
+
+      <div class="form-group">
+        <label>Street Address 1</label>
+        <input type="text" name="street_address_1" value="{{ address.street_address_1|default:'' }}" required>
+      </div>
+
+      <div class="form-group">
+        <label>Street Address 2 (Optional)</label>
+        <input type="text" name="street_address_2" value="{{ address.street_address_2|default:'' }}">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label>City</label>
+          <input type="text" name="city" value="{{ address.city|default:'' }}" required>
+        </div>
+        <div class="form-group half">
+          <label>State</label>
+          <input type="text" name="state" value="{{ address.state|default:'' }}" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label>Zip Code</label>
+          <input type="text" name="zip_code" value="{{ address.zip_code|default:'' }}" required>
+        </div>
+        <div class="form-group half">
+          <label>Country</label>
+          <input type="text" name="country" value="{{ address.country|default:'India' }}" required>
+        </div>
+      </div>
+
+      <div class="form-group checkbox">
+        <label>
+          <input type="checkbox" name="is_default" {% if address.is_default %}checked{% endif %}>
+          Set as default address
+        </label>
+      </div>
+
+      <div class="summary-section">
+        <h3>Order Summary</h3>
+        <p><strong>Subtotal:</strong> ₹{{ product.price }}</p>
+        <p><strong>Delivery:</strong> ₹40</p>
+        <p><strong>Total:</strong> ₹{{ product.price|add:"40" }}</p>
+      </div>
+
+     
+<button type="submit" class="buy-btn">Confirm & Proceed</button>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

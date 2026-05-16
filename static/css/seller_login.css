@@ -1,0 +1,122 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+.login-logo img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.login-box {
+    border: 1px solid #ddd;
+    padding: 20px;
+    background: #fff;
+    text-align: left;
+    border-radius: 8px;
+}
+
+.login-box h2 {
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+label {
+    font-size: 14px;
+    display: block;
+    margin-top: 10px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #a6a6a6;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #e77600;
+    box-shadow: 0 0 3px #f90;
+}
+
+.signin-btn {
+    background-color: #f0c14b;
+    border: 1px solid #a88734;
+    width: 100%;
+    padding: 8px;
+    margin-top: 15px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.signin-btn:hover {
+    background-color: #ddb347;
+}
+
+.help-text {
+    font-size: px;
+    margin-top: 10px;
+}
+
+.help-text a {
+    color: #0066c0;
+    text-decoration: none;
+}
+
+.help-text a:hover {
+    text-decoration:double;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+
+.new-text {
+    font-size: 14px;
+    text-align: center;
+}
+
+.create-btn {
+    display: block;
+    text-align: center;
+    background-color: #e7e9ec;
+    border: 1px solid #171809;
+    padding: 8px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    color: #111;
+    margin-top: 10px;
+}
+
+.create-btn:hover {
+    background-color: #d7d9dc;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #842029;
+    padding: 8px;
+    border-radius: 3px;
+    font-size: 13px;
+    border: 1px solid #f5c2c7;
+    margin-bottom: 10px;
+}

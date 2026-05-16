@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Details</title>
+  <link rel="stylesheet" href="{% static 'css/order_details.css' %}">
+</head>
+<body>
+  <div class="order-container">
+    <h1>Order #{{ order.id }}</h1>
+    <p><b>User:</b> {{ order.user.username }}</p>
+    <p><b>Product:</b> {{ order.product.name }}</p>
+    <p><b>Quantity:</b> {{ order.quantity }}</p>
+    <p><b>Status:</b> {{ order.status }}</p>
+    <p><b>Address:</b> {{ order.address }}</p>
+    <p><b>Payment:</b> {{ order.payment_method }}</p>
+
+    {% if order.delivery_partner %}
+      <p><b>Delivery Partner:</b> {{ order.delivery_partner.username }}</p>
+    {% endif %}
+
+    <hr>
+
+    {% if order.status == "Pending" %}
+      <a href="{% url 'confirm_order' order.id %}" class="btn">Confirm Order</a>
+    {% elif order.status == "Confirmed" %}
+      <a href="{% url 'ship_order' order.id %}" class="btn">Mark as Shipped</a>
+    {% elif order.status == "Shipped" %}
+      <a href="{% url 'deliver_order' order.id %}" class="btn">Mark as Delivered</a>
+    {% elif order.status == "Delivered" %}
+      <p>✅ Delivered at {{ order.delivered_at }}</p>
+    {% endif %}
+
+    <a href="{% url 'cancel_order' order.id %}" class="cancel-btn">Cancel Order</a>
+  </div>
+</body>
+</html>

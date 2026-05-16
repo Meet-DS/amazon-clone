@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Tracking</title>
+    <link rel="stylesheet" href="{% static 'css/order_tracking.css' %}">
+</head>
+<body>
+    <div class="tracking-container">
+        <h1>📦 Order Tracking</h1>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            <p><strong>Product:</strong> {{ order.product.name }}</p>
+            <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+            <p><strong>Total:</strong> ₹{{ order.total_amount }}</p>
+            <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+            <p><strong>Placed on:</strong> {{ order.created_at|date:"M d, Y h:i A" }}</p>
+        </div>
+
+        <!-- Delivery Partner -->
+        {% if order.delivery_partner %}
+        <div class="delivery-partner">
+            <h2>🚚 Delivery Partner</h2>
+            <p><strong>Name:</strong> {{ order.delivery_partner.user.username }}</p>
+            <p><strong>Contact:</strong> {{ order.delivery_partner.phone }}</p>
+        </div>
+        {% else %}
+        <div class="delivery-partner">
+            <p>No delivery partner assigned yet.</p>
+        </div>
+        {% endif %}
+
+        <!-- Tracking Progress -->
+        <div class="tracking-status">
+            <h2>🕓 Order Progress</h2>
+            <div class="progress-bar">
+                <div class="step {% if order.status in 'Pending Confirmed Shipped Delivered' %}active{% endif %}">
+                    <span>Pending</span>
+                </div>
+                <div class="step {% if order.status in 'Confirmed Shipped Delivered' %}active{% endif %}">
+                    <span>Confirmed</span>
+                </div>
+                
+                <div class="step {% if order.status == 'Delivered' %}active{% endif %}">
+                    <span>Delivered</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="address-box">
+            <h2>🏠 Delivery Address</h2>
+            <p>{{ order.address }}</p>
+        </div>
+
+        <div class="back-btn">
+            <a href="{% url 'my_orders' %}">← Back to My Orders</a>
+        </div>
+    </div>
+</body>
+</html>

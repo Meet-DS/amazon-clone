@@ -1,0 +1,239 @@
+/* delivery_dashboard.css */
+
+/* --- General Styling and Background Image --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Background Image setup */
+    background-image: url('https://images.unsplash.com/photo-1593062096033-9a25b80a6c0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzODUwMzZ8MHwxfGFsbHx8fHx8fHx8fDE2Mzc2NDY3NTU&ixlib=rb-1.2.1&q=80&w=1080');
+    background-size: cover; /* Cover the entire viewport */
+    background-position: center; /* Center the image */
+    background-attachment: fixed; /* Keep the image fixed during scroll */
+    color: #333; /* Default text color */
+    line-height: 1.6;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.95); /* Semi-transparent white background */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Stronger shadow for depth */
+}
+
+h1 {
+    text-align: center;
+    color: #1a73e8; /* A professional blue */
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+    font-size: 2.2em;
+    font-weight: 600;
+}
+
+/* --- Order Card Styling --- */
+.order-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Lighter shadow for cards */
+}
+
+.order-card:hover {
+    transform: translateY(-5px); /* Lift the card on hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Order Header --- */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.order-header strong {
+    font-size: 1.3em;
+    color: #000;
+}
+
+/* Status Badge Styling */
+.status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+/* Specific Status Colors (Adjust based on Django logic) */
+.status:contains('Confirmed') {
+    background-color: #f7a627; /* Orange */
+}
+
+.status:contains('Shipped') {
+    background-color: #1a73e8; /* Blue */
+}
+
+.status:contains('Delivered') {
+    background-color: #28a745; /* Green */
+}
+
+/* --- Order Body (Details) --- */
+.order-body {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr; /* Image column and two detail columns */
+    gap: 15px 30px;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.product-image {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    grid-column: 1 / 2; /* Spans the first column */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.order-body p {
+    margin: 5px 0;
+    font-size: 0.95em;
+}
+
+.order-body b {
+    color: #555;
+    font-weight: 600;
+}
+
+/* Positioning details in the grid */
+.order-body p:nth-child(2) { grid-column: 2 / 3; } /* Product */
+.order-body p:nth-child(3) { grid-column: 2 / 3; } /* Customer */
+.order-body p:nth-child(4) { grid-column: 2 / 3; } /* Address */
+.order-body p:nth-child(5) { grid-column: 3 / 4; } /* Payment */
+.order-body p:nth-child(6) { grid-column: 3 / 4; } /* Total */
+.order-body p:nth-child(7) { grid-column: 3 / 4; } /* Date */
+
+/* --- Order Actions --- */
+.order-actions {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end; /* Align buttons to the right */
+}
+
+.btn {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+/* Default button style (e.g., Mark Confirmed/Shipped) */
+.btn:not(.delivered) {
+    background-color: #e3f2fd; /* Light blue */
+    color: #1a73e8;
+    border-color: #a0c3f0;
+}
+
+.btn:not(.delivered):hover {
+    background-color: #bbdefb; /* Darker light blue on hover */
+    transform: translateY(-1px);
+}
+
+/* Delivered Button - Primary Action */
+.btn.delivered {
+    background-color: #28a745; /* Green */
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(40, 167, 69, 0.3);
+}
+
+.btn.delivered:hover {
+    background-color: #218838; /* Darker green on hover */
+    transform: translateY(-1px);
+}
+
+.done {
+    padding: 8px 15px;
+    color: #28a745;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* --- Fallback for no orders --- */
+.dashboard-container > p {
+    text-align: center;
+    font-size: 1.2em;
+    color: #6c757d;
+    padding: 50px 0;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 900px) {
+    .order-body {
+        /* On smaller screens, stack the two detail columns */
+        grid-template-columns: 100px 1fr;
+    }
+
+    /* Adjust placement for stacked details */
+    .order-body p:nth-child(5), /* Payment */
+    .order-body p:nth-child(6), /* Total */
+    .order-body p:nth-child(7) { /* Date */
+        grid-column: 2 / 3; 
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        margin: 20px;
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .order-body {
+        /* On very small screens, stack everything below the image */
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .product-image {
+        grid-column: 1 / 2;
+        width: 150px; /* Center and size the image */
+        height: 150px;
+        margin: 0 auto 15px auto;
+    }
+
+    /* Ensure all text details span the full column */
+    .order-body p {
+        grid-column: 1 / 2 !important;
+        text-align: left;
+    }
+
+    .order-actions {
+        flex-direction: column; /* Stack buttons vertically */
+        gap: 8px;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}

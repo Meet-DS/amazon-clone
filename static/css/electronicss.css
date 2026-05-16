@@ -1,0 +1,312 @@
+/* --- 1. General & Layout Reset (Corporate/Tech Aesthetic) --- */
+:root {
+    --color-primary: #1e90ff; /* Electric Blue for links/primary action */
+    --color-secondary: #ff9900; /* Amazon Orange for high-value action */
+    --color-text-dark: #232f3e; /* Dark Navy Blue for corporate text */
+    --color-background-light: #f5f5f5; /* Off-white background */
+    --color-card-background: #ffffff;
+}
+
+body {
+    font-family: 'Amazon Ember', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background-light); 
+    color: var(--color-text-dark);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #006dd9;
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-text-dark);
+    margin-top: 0;
+}
+
+
+/* --- 2. Header & Sub-Navigation --- */
+/* (Adding main header styles even though HTML is missing for robustness) */
+header {
+    background-color: var(--color-text-dark); /* Dark Navy Bar */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.sub-nav {
+    background-color: #364759; /* Slightly lighter navy for sub-nav */
+    display: flex;
+    padding: 10px 40px;
+    gap: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.sub-nav a {
+    color: #cccccc;
+    font-size: 0.9em;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.sub-nav a:hover {
+    color: white;
+    border-bottom: 2px solid var(--color-secondary); /* Orange highlight on hover */
+}
+
+.sub-nav a.active {
+    color: white;
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+
+/* --- 3. Main Content Layout (CSS Grid) --- */
+.container {
+    max-width: 1400px; /* Wide layout for product density */
+    margin: 25px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Sidebar | Main Content */
+    gap: 30px;
+}
+
+
+/* --- 4. Sidebar Filters (ASIDE) --- */
+.sidebar {
+    padding: 20px;
+    background-color: var(--color-card-background);
+    border-radius: 4px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+    position: sticky; /* Keep filters visible */
+    top: 20px; 
+}
+
+.sidebar h3 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.sidebar li a {
+    display: block;
+    padding: 5px 0;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.sidebar li a:hover {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* Price Range Slider */
+.price-filter {
+    margin-bottom: 20px;
+}
+
+.price-filter input[type="range"] {
+    width: 100%;
+    margin-bottom: 5px;
+    accent-color: var(--color-secondary);
+}
+
+.price-filter p {
+    font-size: 0.9em;
+    color: #777;
+    text-align: center;
+}
+
+
+/* --- 5. Main Content Area --- */
+.main-content h1 {
+    font-size: 2.5em;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.listing-info {
+    color: #777;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 0.9em;
+}
+
+.products h2 {
+    font-size: 1.8em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--color-text-dark);
+}
+
+/* Internal Grid for Product Cards */
+.product-grid {
+    display: grid;
+    /* Use repeat-auto-fit for flexibility, aiming for 3-4 cards wide */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+
+/* --- 6. Individual Product Card --- */
+.product-card {
+    background-color: var(--color-card-background);
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-color: #ccc;
+    z-index: 10;
+}
+
+.product-card img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 1.2em;
+    margin-top: 5px;
+    flex-grow: 1; 
+    text-align: left;
+}
+
+.product-card .desc {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin: 5px 0 15px 0;
+    line-height: 1.4;
+    text-align: left;
+    flex-grow: 1;
+}
+
+.product-card .price {
+    font-size: 1.8em;
+    color: var(--color-secondary); /* Price in bold orange */
+    font-weight: 700;
+    margin: 10px 0 15px 0;
+    text-align: left;
+}
+
+/* --- 7. Action Buttons --- */
+.card-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.corporate-btn {
+    display: block;
+    flex: 1;
+    padding: 10px 0;
+    border-radius: 4px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s, opacity 0.2s;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.add-to-cart-btn {
+    background-color: #f0f0f0;
+    color: var(--color-text-dark);
+    border-color: #ccc;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.primary-btn { /* Buy Now */
+    background-color: var(--color-secondary);
+    color: var(--color-text-dark);
+    border-color: var(--color-secondary);
+}
+
+.primary-btn:hover {
+    background-color: #ffb03a;
+}
+
+
+/* --- 8. Responsiveness --- */
+@media (max-width: 1000px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+    
+    .sidebar {
+        order: -1; 
+        position: static; 
+    }
+
+    /* Convert sidebar into horizontal scroll/wrap for mobile */
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px;
+        margin-bottom: 15px;
+        overflow-x: auto;
+    }
+    
+    .sidebar h3 {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 0;
+    }
+    
+    .sidebar li {
+        margin-bottom: 0;
+    }
+
+    .sidebar li a {
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        white-space: nowrap;
+        background-color: #f7f7f7;
+    }
+    
+    .price-filter {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .product-grid {
+        grid-template-columns: 1fr 1fr; 
+        gap: 15px;
+    }
+}

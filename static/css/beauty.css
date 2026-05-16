@@ -1,0 +1,208 @@
+/* beauty_styles.css */
+
+/* --- Base Styles --- */
+body {
+    font-family: 'Georgia', serif; /* Soft, elegant serif font */
+    margin: 0;
+    padding: 0;
+    background-color: #fafafa; /* Very light background */
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: #444;
+}
+
+/* --- Hero Header --- */
+.beauty-hero-header {
+    /* Soft, spa-like background image (replace URL) */
+    background: url('https://images.unsplash.com/photo-1557999745-0d2938f4d9b6?fit=crop&w=1400&h=300') center center / cover no-repeat; 
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.header-overlay {
+    background-color: rgba(255, 255, 255, 0.75); /* Translucent white overlay */
+    padding: 15px 30px;
+    border-radius: 8px;
+    color: #333;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.header-overlay h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    color: #e5989b; /* Soft peach/pink accent */
+}
+
+.header-overlay p {
+    font-size: 1em;
+    margin: 0;
+    font-style: italic;
+}
+
+/* --- Main Layout --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+/* --- Sidebar Filtering --- */
+.filter-sidebar {
+    width: 250px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    align-self: flex-start;
+}
+
+.filter-sidebar h1 {
+    font-size: 1.3em;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #e5989b; 
+}
+
+.filter-box h3 {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+.filter-box ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+.filter-box li {
+    padding: 5px 0;
+    font-size: 14px;
+}
+
+/* --- Product Listing --- */
+.main-content {
+    flex-grow: 1;
+}
+
+.section-title {
+    font-size: 1.8em;
+    color: #111;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+/* --- Product Grid & Cards --- */
+.product-grid {
+    display: grid;
+    /* 3 columns for spacious, high-quality display */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 25px;
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.product-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.image-wrapper {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    background-color: #fcfcfc;
+}
+
+.product-card img, .product-card .image-wrapper {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #e5989b; /* Soft accent tag */
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.8em;
+    font-weight: bold;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.product-card h3 {
+    font-size: 1.1em;
+    margin: 5px 0;
+    color: #111;
+    font-weight: 600;
+}
+
+.product-card .price {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #b12704; 
+    margin-top: auto; 
+    margin-bottom: 15px;
+}
+
+/* --- Buttons/Actions --- */
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-primary-beauty, .btn-secondary-beauty {
+    display: block;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    flex-grow: 1;
+    transition: background-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.btn-primary-beauty {
+    background-color: #e5989b; /* Primary pink button */
+    color: white;
+}
+.btn-primary-beauty:hover {
+    background-color: #cc8082;
+}
+
+.btn-secondary-beauty {
+    background-color: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+}
+.btn-secondary-beauty:hover {
+    background-color: #e0e0e0;
+}

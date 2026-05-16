@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="{% static 'css/check_out.css' %}">
+</head>
+<body>
+  <div class="checkout-container">
+
+    <!-- Header -->
+    <header class="header">
+      <h1>Secure Checkout</h1>
+    </header>
+
+    <!-- Delivery Address -->
+    <section class="address-section">
+      <h2>Delivery Address</h2>
+      <form method="POST" class="address-form">
+        {% csrf_token %}
+        <label>Full Name</label>
+        <input type="text" name="full_name" placeholder="Enter your full name"
+               value="{{ address.full_name|default:user.username }}" required>
+
+        <label>Mobile Number</label>
+        <input type="text" name="phone_number" placeholder="Enter mobile number"
+               value="{{ address.phone_number|default:'' }}" required>
+
+        <label>Street Address</label>
+        <input type="text" name="street_address_1" placeholder="Flat / House no. / Building"
+               value="{{ address.street_address_1|default:'' }}" required>
+
+        <label>Area, Landmark</label>
+        <input type="text" name="street_address_2" placeholder="E.g. Near school, temple, etc."
+               value="{{ address.street_address_2|default:'' }}">
+
+        <label>City</label>
+        <input type="text" name="city" placeholder="Enter city"
+               value="{{ address.city|default:'' }}" required>
+
+        <label>State</label>
+        <input type="text" name="state" placeholder="Enter state"
+               value="{{ address.state|default:'' }}" required>
+
+        <label>PIN Code</label>
+        <input type="text" name="zip_code" placeholder="Enter PIN code"
+               value="{{ address.zip_code|default:'' }}" required>
+      </form>
+    </section>
+
+    <!-- Payment Options -->
+    <section class="payment-section">
+      <h2>Payment Method</h2>
+
+      <form method="POST" action="{% url 'checkout' order.id %}">
+        {% csrf_token %}
+
+        <div class="payment-option">
+          <label>
+            <input type="radio" name="payment" value="Net Banking"
+                   {% if order.payment_method == "Net Banking" %}checked{% endif %}>
+            Net Banking
+          </label>
+          <select name="bank">
+            <option>Choose an Option</option>
+            <option>SBI</option>
+            <option>HDFC</option>
+            <option>ICICI</option>
+            <option>Axis Bank</option>
+          </select>
+        </div>
+
+        <div class="payment-option">
+          <label>
+            <input type="radio" name="payment" value="UPI"
+                   {% if order.payment_method == "UPI" %}checked{% endif %}>
+            Scan and Pay with UPI
+          </label>
+        </div>
+
+        <div class="payment-option">
+          <label>
+            <input type="radio" name="payment" value="COD"
+                   {% if order.payment_method == "COD" or not order.payment_method %}checked{% endif %}>
+            Cash on Delivery / Pay on Delivery
+          </label>
+        </div>
+
+        <!-- Order Summary -->
+        <section class="summary">
+          <h2>Order Summary</h2>
+          <p>Items: ₹{{ items_total }}</p>
+          <p>Delivery: ₹{{ delivery_charge }}</p>
+          <p><strong>Order Total: ₹{{ total_amount }}</strong></p>
+        </section>
+
+        <!-- Footer -->
+       <form method="POST" action="{% url 'checkout' order.id %}">
+  {% csrf_token %}
+  ...
+  <footer class="footer">
+    <a href="{% url 'order_success' order_id=order.id %}" class="pay-btn">Use this payment method</a>
+
+    <a href="{% url 'homepage' %}" class="continue-btn">Continue Shopping</a>
+    <p class="terms">
+      By placing your order, you agree to our
+      <a href="#">Terms & Conditions</a>.
+    </p>
+</footer>
+</form>
+    </section>
+
+  </div>
+</body>
+</html>

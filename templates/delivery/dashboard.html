@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/delivery_dashboard.css' %}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Welcome -->
+        <h1>Welcome, {{ delivery_partner.user.username }}</h1>
+
+        <!-- SUMMARY SECTION -->
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h3>Total Orders</h3>
+                <p>{{ summary.total_orders }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Accepted</h3>
+                <p>{{ summary.accepted }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Delivered</h3>
+                <p>{{ summary.delivered }}</p>
+            </div>
+
+            <div class="summary-card rejected">
+                <h3>Rejected</h3>
+                <p>{{ summary.rejected }}</p>
+            </div>
+
+            <div class="summary-card earnings">
+                <h3>Earnings</h3>
+                <p>₹{{ summary.earnings }}</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- ORDERS LIST -->
+        <h2>Your Assigned Deliveries</h2>
+
+        {% if orders %}
+            <div class="orders-list">
+                {% for order in orders %}
+                    <div class="order-card">
+                        <h3>Order #{{ order.id }}</h3>
+                        <p><strong>Product:</strong> {{ order.product.name }}</p>
+                        <p><strong>Customer:</strong> {{ order.user.username }}</p>
+                        <p><strong>Address:</strong> {{ order.address }}</p>
+                        <p><strong>Amount:</strong> ₹{{ order.price }}</p>
+                        <p><strong>Status:</strong> 
+                            <span class="status {{ order.status|lower }}">{{ order.status }}</span>
+                        </p>
+
+                        <div class="actions">
+                            {% if order.status == "Pending" %}
+                                <a href="{% url 'update_order_status' order.id 'accept' %}" class="btn accept">Accept</a>
+                                <a href="{% url 'update_order_status' order.id 'reject' %}" class="btn reject">Reject</a>
+                            {% elif order.status == "Confirmed" %}
+                                <a href="{% url 'update_order_status' order.id 'delivered' %}" class="btn delivered">Mark Delivered</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="no-orders">No orders assigned yet.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

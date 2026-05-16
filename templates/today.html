@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Today's Deals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url('/static/images/naruto-bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            margin: 50px auto;
+            max-width: 900px;
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #f39c12;
+        }
+        .deal-card {
+            background-color: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .deal-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 10px #f39c12;
+        }
+        .deal-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .deal-description {
+            font-size: 1em;
+            color: #ccc;
+        }
+        .price {
+            font-size: 1.2em;
+            color: #2ecc71;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Today's Deals</h1>
+
+        <div class="deal-card">
+            <div class="deal-title">Naruto Kunai Keychain</div>
+            <div class="deal-description">Perfect for fans of the Hidden Leaf Village. Lightweight and durable.</div>
+            <div class="price">₹199</div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-title">Sukuna Cursed Ring Replica</div>
+            <div class="deal-description">Channel your inner King of Curses with this detailed replica.</div>
+            <div class="price">₹499</div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-title">Jujutsu Kaisen Hoodie</div>
+            <div class="deal-description">Stay warm and stylish with Gojo Satoru’s signature look.</div>
+            <div class="price">₹999</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+body {
+  background: #f6f6f6;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 50px;
+}
+
+.success-container {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  color: #28a745;
+}
+
+.order-summary {
+  margin: 20px auto;
+  text-align: left;
+  width: fit-content;
+}
+
+.btn-home {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #28a745;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 20px;
+}
+
+.btn-home:hover {
+  background: #218838;
+}

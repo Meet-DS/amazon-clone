@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | Manage Products</title>
+    <link rel="stylesheet" href="{% static 'css/seller_product_list.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="seller-container">
+    <header class="seller-header">
+        <h1>Seller Dashboard</h1>
+        <p>Manage your active product listings.</p>
+    </header>
+
+    {# ---------- Add/Edit Product Form ---------- #}
+    {% if form %}
+    <div class="form-container">
+        <h2>{{ action }} Product</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-secondary">{{ action }} Product</button>
+            <a href="{% url 'seller_dashboard' %}" class="btn btn-danger">Cancel</a>
+        </form>
+    </div>
+
+    {# ---------- Delete Confirmation ---------- #}
+    {% elif confirm_delete %}
+    <div class="form-container">
+        <h2>Are you sure you want to delete "{{ product.name }}"?</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'seller_dashboard' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+
+    {# ---------- Product List ---------- #}
+    {% else %}
+    <div class="section-card list-section">
+        <div class="list-header-controls">
+            <h3>📦 Your Current Listings</h3>
+            <a href="{% url 'manage-products' %}" class="btn btn-primary add-new-link">
+                + Add New Product
+            </a>
+        </div>
+
+        <ul class="product-list">
+            {% for product in products %}
+                <li class="product-card">
+                    {% if product.image %}
+                    <div class="product-image">
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    </div>
+                    {% endif %}
+                    <div class="product-info">
+                        <h4>{{ product.name }}</h4>
+                        <p><strong>Price:</strong> ₹{{ product.price }} | <strong>Stock:</strong> {{ product.stock }}</p>
+                        <p><strong>Category:</strong> {{ product.category }}</p>
+                        <p><strong>Description:</strong> {{ product.description|truncatechars:100 }}</p>
+                        <div class="product-actions">
+                            <form method="POST" action="{% url 'delete_product' product.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger"
+                                    onclick="return confirm('Are you sure you want to delete {{ product.name }}?');">
+                                    🗑️ Delete
+                                </button>
+                            </form>
+                            <form method="POST" action="{% url 'edit_product' product.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger"
+                                    onclick="return confirm('Are you sure you want to delete {{ product.name }}?');">
+                                    ✏️ Edit
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </li>
+            {% empty %}
+                <li class="no-products">
+                    <p>No products added yet. Click “Add New Product” to create your first listing.</p>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

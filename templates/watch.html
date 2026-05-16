@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Listing</title>
+  <link rel="stylesheet" href="{% static 'css/watches.css'%}">
+</head>
+<body>
+
+  <!-- Sidebar Filters -->
+  <aside class="sidebar">
+    <h3>Price</h3>
+    <ul>
+      <li><a href="#">Up to ₹300</a></li>
+      <li><a href="#">₹300 - ₹500</a></li>
+      <li><a href="#">₹500 - ₹1,400</a></li>
+      <li><a href="#">₹1,400 - ₹3,300</a></li>
+      <li><a href="#">Over ₹3,300</a></li>
+    </ul>
+
+    <h3>Deals & Discounts</h3>
+    <ul>
+      <li><a href="#">All Discounts</a></li>
+      <li><a href="#">Today's Deals</a></li>
+    </ul>
+
+    <h3>Display</h3>
+    <label><input type="checkbox"> Analogue</label><br>
+    <label><input type="checkbox"> Digital</label><br>
+    <label><input type="checkbox"> Analogue - Digital</label><br>
+    <label><input type="checkbox"> Chronograph</label>
+
+    <h3>Customer Reviews</h3>
+    ⭐⭐⭐⭐☆ & Up
+
+    <h3>Band Colour</h3>
+    <div class="colors">
+      <span style="background:black;"></span>
+      <span style="background:brown;"></span>
+      <span style="background:red;"></span>
+      <span style="background:gold;"></span>
+      <span style="background:green;"></span>
+      <span style="background:blue;"></span>
+      <span style="background:white;border:1px solid #ccc;"></span>
+    </div>
+
+    <h3>Band Material</h3>
+    <ul>
+      <li>Metal</li>
+      <li>Stainless Steel</li>
+      <li>Rubber</li>
+      <li>Ceramic</li>
+      <li>Leather</li>
+      <li>Nylon</li>
+      <li>Plastic</li>
+    </ul>
+  </aside>
+
+ 
+  <!-- Product listing -->
+  <section class="products">
+    <h2>{{ category|title }}</h2>
+    <div class="product-grid">
+      {% for product in products %}
+        <div class="product-card">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          <h3>{{ product.name }}</h3>
+          <p class="desc">{{ product.description|truncatechars:80 }}</p>
+          <p class="price">₹{{ product.price }}</p>
+          <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn">Add to Cart</a>
+          <a href="{% url 'buy_now' product.id %}" class="buy-now-btn">Buy Now</a>
+
+        </div>
+      {% empty %}
+        <p>No products available in this category.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+</body>
+</html>

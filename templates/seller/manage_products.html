@@ -1,0 +1,297 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛍️ Manage Your Products</title>
+
+    <link rel="stylesheet" href="{% static 'css/manage_products.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 🌈 Global Styles */
+        body {
+            background: linear-gradient(120deg, #d7e8ff, #e0f7fa, #f1f8e9);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #222;
+            min-height: 100vh;
+        }
+
+        /* 🔲 Main Container */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: #ffffffd9;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+            backdrop-filter: blur(8px);
+        }
+
+        h2.page-title {
+            text-align: center;
+            color: #2e7d32;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        /* 💬 Message Section */
+        .message-area .alert {
+            max-width: 800px;
+            margin: 15px auto;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: 500;
+        }
+
+        .alert-success { background: #c8e6c9; color: #256029; }
+        .alert-error, .alert-danger { background: #ffcdd2; color: #b71c1c; }
+        .alert-warning { background: #fff9c4; color: #795548; }
+        .alert-info { background: #b3e5fc; color: #01579b; }
+
+        /* 🧾 Form Section */
+        .section-card {
+            background: #f9fbe7;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .section-card h3 {
+            color: #1565c0;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-field-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-field-group label {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .form-field-group input,
+        .form-field-group select,
+        .form-field-group textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-field-group input:focus,
+        .form-field-group select:focus,
+        .form-field-group textarea:focus {
+            border-color: #42a5f5;
+            box-shadow: 0 0 4px #90caf9;
+            outline: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #ff9800, #ffb74d);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #fb8c00, #ffa726);
+            transform: scale(1.03);
+        }
+
+        .edit-btn {
+            background: linear-gradient(90deg, #42a5f5, #64b5f6);
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: linear-gradient(90deg, #1e88e5, #42a5f5);
+        }
+
+        .delete-btn {
+            background: linear-gradient(90deg, #ef5350, #e57373);
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(90deg, #e53935, #ef5350);
+        }
+
+        /* 📦 Product List */
+        .list-section {
+            background: #fffde7;
+        }
+
+        .product-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        .product-image img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        .product-info h4 {
+            margin: 0;
+            color: #2e7d32;
+        }
+
+        .price-stock {
+            font-size: 0.95rem;
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .description-text {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .no-products {
+            text-align: center;
+            color: #757575;
+            padding: 20px;
+            background: #f1f8e9;
+            border-radius: 10px;
+        }
+
+        hr.section-divider {
+            margin: 30px 0;
+            border: none;
+            height: 1px;
+            background: #c8e6c9;
+        }
+
+        @media (max-width: 768px) {
+            .product-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .product-image img {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="message-area">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <h2 class="page-title">🛍️ Manage Your Products</h2>
+
+        <!-- Product Form Section -->
+        <div class="section-card form-section">
+            <h3>Add New Product</h3>
+            <form method="POST" enctype="multipart/form-data" class="product-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-field-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small class="help-text">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <span class="field-error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <button type="submit" name="add_product" class="btn btn-primary">➕ Add Product</button>
+            </form>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Product Listing Section -->
+        <div class="section-card list-section">
+            <h3>📦 Your Current Listings</h3>
+            <ul class="product-list">
+                {% for product in products %}
+                    <li class="product-card">
+                        {% if product.image %}
+                            <div class="product-image">
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            </div>
+                        {% endif %}
+                        <div class="product-info">
+                            <h4>{{ product.name }}</h4>
+                            <p class="price-stock">
+                                <strong>Price:</strong>
+                                <span class="price-value">₹{{ product.price }}</span> |
+                                <strong>Stock:</strong>
+                                <span class="stock-value">{{ product.stock }}</span>
+                            </p>
+                            <p><strong>Category:</strong> {{ product.category }}</p>
+                            <p class="description-text"><strong>Description:</strong> {{ product.description|truncatechars:100 }}</p>
+
+                            <div class="product-actions">
+    </form>
+</div>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="no-products">
+                        <p>No products added yet. Use the form above to create your first listing.</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

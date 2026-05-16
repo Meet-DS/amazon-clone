@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Successful</title>
+  <link rel="stylesheet" href="{% static 'css/order_success.css' %}">
+</head>
+<body>
+  <div class="success-container">
+    <h1>✅ Order Placed Successfully!</h1>
+    <p>Thank you, {{ order.user.username }}.</p>
+    <p>Your order <strong>#{{ order.id }}</strong> has been confirmed.</p>
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <p><strong>Product:</strong> {{ order.product.name }}</p>
+      <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+      <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+      <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+    </div>
+
+    <a href="{% url 'homepage' %}" class="btn-home">Continue Shopping</a>
+    
+  </div>
+</body>
+</html>

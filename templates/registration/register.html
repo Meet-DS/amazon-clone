@@ -1,0 +1,46 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Register</title>
+<link rel="stylesheet" href="{% static 'css/Register.css' %}">
+</head>
+<body>
+
+<h1 class="page-heading">Registration Form</h1>   <!-- 👈 Box ni bahar heading -->
+
+<div class="form-container">
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+
+        <!-- preserve ?next=/cart/ -->
+        {% if request.GET.next %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
+        {% endif %}
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Email address</label>
+        <input type="email" name="email" required>
+        <small>We'll never share your email with anyone else.</small>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" required>
+
+        <button type="submit">Submit</button>
+
+        <a href="{% url 'login' %}?next={{ request.GET.next }}" class="login-link">
+            Already a user? Click here to login
+        </a>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fine Jewellery Collection | Luxure Gems</title>
+    <link rel="stylesheet" href="{% static 'css/jewellery.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="jewellery-header">
+        <div class="header-content">
+            <div class="logo">LUXURE GEMS</div>
+            <nav class="main-nav">
+                <a href="#">Rings</a>
+                <a href="#">Necklaces</a>
+                <a href="#">Earrings</a>
+                <a href="#">Bracelets</a>
+                <a href="#">Sale</a>
+            </nav>
+            <div class="user-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <aside class="filter-sidebar">
+            <h1>Fine Jewellery</h1>
+            
+            <div class="filter-box">
+                <h3>Metal Type</h3>
+                <ul>
+                    <li><input type="checkbox"> 18K Gold</li>
+                    <li><input type="checkbox"> Platinum</li>
+                    <li><input type="checkbox"> Sterling Silver</li>
+                </ul>
+            </div>
+            
+            <div class="filter-box">
+                <h3>Gemstone</h3>
+                <ul>
+                    <li><input type="checkbox"> Diamond</li>
+                    <li><input type="checkbox"> Sapphire</li>
+                    <li><input type="checkbox"> Emerald</li>
+                    <li><input type="checkbox"> Ruby</li>
+                </ul>
+            </div>
+            
+            <div class="filter-box">
+                <h3>Price Range</h3>
+                <p>₹10,000 - ₹5,00,000</p>
+                <input type="range" min="10000" max="500000" step="1000" class="price-slider">
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h2 class="section-title">Exclusive Rings Collection</h2>
+            <p class="listing-info">Browse exquisite handcrafted pieces.</p>
+
+            <section class="products">
+                <div class="product-grid">
+                    
+                    {% for product in products %}
+                      <div class="product-card">
+                        <div class="tag limited-tag">New</div>
+                        <div class="image-wrapper">
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="card-details">
+                            <h3>{{ product.name }}</h3>
+                            <p class="desc">{{ product.description|truncatechars:80 }}</p>
+                            <p class="price">₹{{ product.price }}</p>
+                            <div class="card-actions">
+                                <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn btn-primary-jewel">Add to Cart</a>
+                                <a href="{% url 'buy_now' product.id %}" class="buy-now-btn btn-secondary-jewel">View Details</a>
+                            </div>
+                        </div>
+                      </div>
+                    {% empty %}
+                      <p class="no-results">No jewellery items available in this category.</p>
+                    {% endfor %}
+
+                    <div class="product-card placeholder">
+                        <div class="tag limited-tag">Diamond</div>
+                        <div class="image-wrapper"></div>
+                        <div class="card-details">
+                            <h3>18K Solitaire Engagement Ring</h3>
+                            <p class="desc">A timeless diamond ring set in polished white gold.</p>
+                            <p class="price">₹2,50,000</p>
+                            <div class="card-actions">
+                                <button class="add-to-cart-btn btn-primary-jewel">Add to Cart</button>
+                                <button class="buy-now-btn btn-secondary-jewel">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

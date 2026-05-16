@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Toys – MyShop</title>
+  <link rel="stylesheet" href="{% static 'css/toy.css' %}">
+</head>
+<body>
+
+  <!-- Header -->
+  
+
+  <main class="main-container">
+    <!-- Sidebar filters -->
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <ul>
+        <li><a href="#">Educational Toys</a></li>
+        <li><a href="#">Remote Control Cars</a></li>
+        <li><a href="#">Dolls & Action Figures</a></li>
+        <li><a href="#">Price: Under ₹1,000</a></li>
+        <li><a href="#">Price: ₹1,000 – ₹5,000</a></li>
+      </ul>
+    </aside>
+
+    <!-- Product listing -->
+    <section class="products">
+      <h2>Toys</h2>
+      <div class="product-grid">
+        {% for product in products %}
+          <div class="product-card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p class="desc">{{ product.description|truncatechars:80 }}</p>
+            <p class="price">₹{{ product.price }}</p>
+            <div class="action-buttons">
+    <a href="{% url 'add_to_cart' product.id %}" class="add-to-cart-btn">Add to Cart</a>
+    <a href="{% url 'buy_now' product.id %}" class="buy-now-btn">Buy Now</a>
+</div>
+          </div>
+        {% empty %}
+          <p>No toys available at the moment.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

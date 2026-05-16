@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Addresses</title>
+  <link rel="stylesheet" href="{% static 'css/address.css' %}">
+</head>
+<body>
+
+<div class="address-dashboard">
+
+  <h2>My Saved Addresses</h2>
+
+  {% if messages %}
+    <div class="msg-box">
+      {% for message in messages %}
+        <div class="msg {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Saved Addresses List -->
+  {% if addresses %}
+    <div class="address-list">
+      {% for addr in addresses %}
+        <div class="address-card {% if addr.is_default %}default{% endif %}">
+          <p><strong>{{ addr.full_name }}</strong></p>
+          <p>{{ addr.phone_number }}</p>
+          <p>{{ addr.street_address_1 }}{% if addr.street_address_2 %}, {{ addr.street_address_2 }}{% endif %}</p>
+          <p>{{ addr.city }}, {{ addr.state }} - {{ addr.zip_code }}</p>
+          <p>{{ addr.country }}</p>
+
+          {% if addr.is_default %}
+            <span class="badge">Default</span>
+          {% endif %}
+
+          <form method="POST" style="display:inline;">
+            {% csrf_token %}
+            <input type="hidden" name="address_id_to_delete" value="{{ addr.id }}">
+            <button type="submit" name="delete_address" class="btn delete-btn">Delete</button>
+          </form>
+
+          <a href="{% url 'profile_address' addr.id %}" class="btn edit-btn">Edit</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">You have not added any addresses yet.</p>
+  {% endif %}
+
+  <!-- Add / Edit Form -->
+  <div class="address-form">
+    <h3>{% if editing_address %}Edit Address{% else %}Add New Address{% endif %}</h3>
+
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" name="add_or_update" class="save-btn">
+        {% if editing_address %}Update{% else %}Save{% endif %}
+      </button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

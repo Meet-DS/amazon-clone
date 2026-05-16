@@ -1,0 +1,741 @@
+/* ------------------------------------------------------------------- */
+/* CSS File for Amazon-like Homepage (indexx.css) */
+/* ------------------------------------------------------------------- */
+
+/* General Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e3e6e6; /* Light gray background */
+    color: #0f1111;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+/* Hover effect for header elements */
+.border-white {
+    border: 1px solid transparent;
+    padding: 8px 9px;
+    border-radius: 2px;
+    transition: border-color 0.1s;
+    cursor: pointer;
+}
+
+.border-white:hover {
+    border-color: white;
+}
+
+/* --- Header Styling (Top Bar) --- */
+.header {
+    background-color: #131921; /* Amazon Dark Blue/Black */
+    color: white;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header > .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px; 
+    width: 100%;
+}
+
+/* Amazon Logo Mock (Using Sprite Technique) */
+.logo-container {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.amazon-logo {
+    width: 97px; 
+    height: 30px;
+    /* Mocking the Amazon logo sprite */
+    background-image: url("https://images-na.ssl-images-amazon.com/images/G/01/gno/sprites/nav-sprite-global-1x-hm-dsk-reorg._CB405936733_.png");
+    background-size: 350px;
+    background-position: -10px -51px;
+}
+
+/* Delivery Info */
+.delivery-info-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 15px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 80px;
+}
+
+.delivery-greeting {
+    color: #cccccc;
+    font-size: 12px;
+}
+
+.location-info-section {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+.location-pin-icon {
+    font-size: 14px;
+}
+
+/* Search Box */
+.search-box-container {
+    display: flex;
+    flex-grow: 1; 
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 800px;
+}
+
+.search-box-container select {
+    background-color: #f3f3f3;
+    border: none;
+    padding: 0 10px;
+    border-right: 1px solid #ccc;
+    cursor: pointer;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 12px;
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 0 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-icon-container {
+    background-color: #febd69; /* Amazon Yellow/Orange */
+    width: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+    transition: background-color 0.2s;
+}
+
+.search-icon-container:hover {
+    background-color: #f3a847;
+}
+
+.search-icon-sprite {
+    color: #131921;
+    font-size: 18px;
+}
+
+/* Language Selector */
+.language-container select {
+    background: transparent;
+    color: white;
+    border: none;
+    font-weight: bold;
+    outline: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Sign In / Accounts & Lists */
+.sign-in-container,
+.return-orders-conainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 14px;
+    font-size: 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.sign-in-container .nav-link {
+    font-size: 12px;
+    line-height: 12px;
+}
+
+.sign-in-container .nav-link:last-child {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.return-orders-conainer p:first-child {
+    font-size: 12px;
+}
+.return-orders-conainer p:last-child {
+    font-weight: bold;
+}
+
+/* Cart & Profile Containers */
+.cart-container {
+    width: 45px;
+    height: 45px;
+    border: 2px solid transparent; 
+    border-radius: 50%;
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+.cart-container:hover {
+    border-color: white;
+    transform: scale(1.05);
+}
+.cart-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Dropdown Menu (Sign In) */
+.nav-item.dropdown-hover {
+    position: relative;
+    padding: 0; /* Adjust padding for hover area */
+}
+
+.dropdown-box {
+    position: absolute;
+    top: 45px; /* Position below the header link */
+    right: 0;
+    min-width: 350px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    color: #0f1111;
+    z-index: 200;
+    display: none; 
+    padding: 15px;
+    border-top: 2px solid #ff9900; /* Orange line for accent */
+}
+
+.dropdown-hover:hover .dropdown-box {
+    display: block;
+}
+
+.signin-section {
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.signin-btn {
+    background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+    color: black;
+    border: 1px solid #a88734;
+    padding: 6px 40px;
+    border-radius: 3px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+}
+
+.signin-btn:hover {
+    background: linear-gradient(to bottom, #f0c14b, #dfa515);
+}
+
+.signin-section p {
+    font-size: 12px;
+}
+
+.dropdown-box a {
+    color: #0066c0;
+}
+
+.dropdown-columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.dropdown-columns h4 {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    white-space: nowrap;
+}
+
+.dropdown-columns .column a {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #0f1111;
+}
+
+.dropdown-columns .column a:hover {
+    color: #c45500;
+    text-decoration: underline;
+}
+
+/* --- Secondary Nav Bar Styling --- */
+.nav-bar {
+    background-color: #232f3e;
+    min-height: 40px;
+    color: white;
+    z-index: 50;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    overflow-x: auto; 
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nav-item {
+    padding: 8px 9px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.1s;
+    border: 1px solid transparent;
+}
+
+.nav-item:hover {
+    border: 1px solid white;
+}
+
+.open-nav-slider {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* --- Carousel Section (Hero Slider) --- */
+section {
+    position: relative;
+}
+
+.carousel-conatiner {
+    max-height: 600px;
+    overflow: hidden;
+    margin-bottom: -250px; /* Overlap main content for Amazon's effect */
+    z-index: 1;
+}
+
+.carousel-inner {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+
+.carousel-item {
+    min-width: 100%;
+    position: relative;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.carousel-button-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none; 
+}
+
+.slider-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 20px;
+    pointer-events: all; 
+    opacity: 0.8;
+    transition: opacity 0.2s, background-color 0.2s;
+    height: 100%;
+}
+
+.slider-btn:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.slider-btn svg path {
+    fill: #111; 
+}
+
+/* --- Main Content Grid (Product Boxes) --- */
+.main {
+    position: relative;
+    z-index: 2; 
+    padding: 20px 10px;
+}
+
+.main-content-container {
+    display: grid;
+    /* Responsive grid: min 300px per column, max 4 columns */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.box, .box-1 {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.box h2, .box-1 h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.box img {
+    width: 100%;
+    height: 300px; /* fixed height for single image box */
+    object-fit: cover;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.box-1 > a, .box-1 span {
+    color: #007185;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.1s;
+}
+
+.box-1 > a:hover, .box-1 span:hover {
+    color: #c45500;
+    text-decoration: underline;
+}
+
+.box-1 .inner-box-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.box-1 .inner-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.box-1 .inner-box img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.box-1 .inner-box span {
+    font-size: 12px;
+    color: #0f1111;
+}
+
+/* --- Horizontal Product Carousel (Today's Deals) --- */
+.main-content-container-2 {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+    margin: 20px auto;
+    position: relative;
+    max-width: 1500px;
+}
+
+.main-content-container-2 > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.main-content-container-2 a {
+    color: #007185;
+    font-size: 14px;
+}
+
+.carousel-track {
+    display: flex;
+    overflow-x: scroll;
+    padding-bottom: 15px;
+    gap: 10px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.today-deal-products {
+    flex-shrink: 0;
+    width: 250px; 
+    text-align: center;
+}
+
+.today-deal-products img {
+    max-width: 100%;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.carousel-btn-container {
+    position: absolute;
+    top: 70px;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.slider-btn-2 {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #ccc;
+    cursor: pointer;
+    padding: 0 5px;
+    pointer-events: all;
+    transition: background-color 0.2s, opacity 0.2s;
+    opacity: 0.8;
+    height: 100px;
+    margin-top: 50px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.slider-btn-2:hover {
+    background-color: white;
+    opacity: 1;
+    border-color: #f3a847;
+}
+
+.slider-btn-prev {
+    border-left: none;
+    border-top-right-radius:5px; 
+    border-bottom-right-radius:5px;
+}
+
+.slider-btn-next {
+    border-right: none;
+    border-top-left-radius: 5px; 
+    border-bottom-left-radius: 5px;
+}
+
+/* --- Sign In/Logout Banner --- */
+.personalized-recommendations-container {
+    background-color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.personalized-recommendations-container h2 {
+    font-size: 16px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.personalized-recommendations-container button {
+    background-color: #ff9900;
+    color: black;
+    border: 1px solid #ff8f00;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin: 0 5px;
+}
+
+.personalized-recommendations-container button:hover {
+    background-color: #f3a847;
+}
+
+/* --- Footer --- */
+.footer-container {
+    background-color: #232f3e;
+    color: white;
+    padding-top: 40px;
+    margin-top: 20px;
+}
+
+.footer-content-content {
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #3a4553;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-content {
+    flex-basis: 200px;
+    padding: 0 10px;
+}
+
+.footer-content h1 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-content ul li a {
+    font-size: 13px;
+    line-height: 2;
+    color: #dddddd;
+    transition: color 0.1s;
+}
+
+.footer-content ul li a:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+/* Back to top button (Amazon style) */
+.back-to-top {
+    background-color: #37475a;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.back-to-top:hover {
+    background-color: #485769;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+    /* Hide non-essential header elements to save space */
+    .delivery-info-wrapper,
+    .language-container,
+    .return-orders-conainer {
+        display: none;
+    }
+    
+    .header > .container {
+        justify-content: space-around;
+    }
+
+    .search-box-container {
+        max-width: 500px;
+        position: absolute;
+        width: 95%;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 60px; /* Below the main header row */
+        z-index: 110;
+    }
+
+    .header {
+        height: 100px; 
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 10px;
+    }
+
+    .nav-bar {
+        margin-top: 40px; /* Push nav down below the search bar on mobile */
+    }
+
+    .carousel-conatiner {
+        margin-bottom: -100px; /* Less overlap on tablets */
+    }
+
+    .main-content-container {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 15px;
+    }
+
+    .footer-content-content {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .footer-content {
+        flex-basis: 45%;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Full mobile layout */
+    .header {
+        height: auto;
+    }
+    .search-box-container {
+        position: static;
+        transform: none;
+        margin: 5px 0;
+    }
+    .header > .container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    .logo-container { order: 1; }
+    .sign-in-container { order: 2; }
+    .cart-container { order: 3; }
+    .search-box-container { order: 4; width: 100%; }
+    .nav-bar {
+        margin-top: 5px; 
+    }
+
+    .carousel-conatiner {
+        margin-bottom: 0;
+    }
+    
+    .footer-content-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-content {
+        flex-basis: 100%;
+    }
+}

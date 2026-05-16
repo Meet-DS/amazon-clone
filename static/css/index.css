@@ -1,0 +1,997 @@
+GLOBAL RESETS
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0px;
+    padding: 0px;
+}
+
+/* ================= HEADER STYLES ================= */
+
+header {
+    height: 65px;
+    background-color: rgb(15, 17, 17); /* Amazon Dark Blue */
+    width: 100%;
+    position: relative; 
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: box-shadow 0.2s;
+}
+
+header.fixed {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.container {
+    width: 98%;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    /* Removed overflow-x: hidden from .container inside header to avoid cutting content */
+}
+
+/* Hover effect for individual header elements (Logo, Delivery, Sign In, etc.) */
+.border-white {
+    border: 1px solid transparent;
+}
+
+/* NOTE: Keeping this border:hover for INDIVIDUAL elements (Logo, Delivery, etc.) */
+.border-white:hover {
+    border: 1px solid #ffff;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Logo Section */
+.logo-container {
+    height: 90%;
+    display: flex;
+    align-items: center;
+    color: white;
+    max-width: 200px;
+    margin-right: 5px;
+    overflow-x: hidden; /* Kept this here if necessary for smaller screens */
+}
+
+.logo-container span {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.amazon-logo {
+    background-image: url("https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-2x-reorg-privacy._CB405936311_.png");
+    width: 120px;
+    height: 50px;
+    background-repeat: no-repeat;
+    background-size: 470px auto;
+    background-position-y: -111px;
+    margin-top: 4px;
+}
+
+/* Delivery Section */
+.delivery-info-wrapper {
+    margin-right: 4px;
+    color: white;
+    width: 100%;
+    max-width: 200px;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+}
+
+.delivery-greeting {
+    font-size: 0.8rem;
+    margin: 0 0 0 0;
+    margin-left: 24px;
+    color: #ccc;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.location-info-section {
+    display: flex;
+    align-items: center;
+}
+
+.location-pin-icon {
+    width: 20px;
+    height: 24px;
+    /* Assuming this sprite is a fallback for font-awesome */
+    /* background-image: url(...); */
+    background-position: -79px -433px;
+    background-size: 400px auto;
+    margin-right: 3px;
+    color: white;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.address-text {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    line-height: 1.2;
+    font-family: Arial, sans-serif;
+}
+
+/* Search Bar Section */
+.search-box-container {
+    height: 40px;
+    background-color: white;
+    width: 100%;
+    max-width: 670px;
+    border-radius: 4px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.search-box-container:focus-within {
+    box-shadow: 0 0 0 3px #ff9900, 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.search-box-container select {
+    height: 100%;
+    width: 60px;
+    min-width: 60px;
+    border: none;
+    background-color: #f3f3f3;
+    font-size: 0.9rem;
+    padding: 0 8px;
+    color: #333;
+    cursor: pointer;
+    outline: none;
+    border-right: 1px solid #ddd;
+    font-family: Arial, sans-serif;
+}
+
+.search-box-container select:hover {
+    background-color: #e6e6e6;
+}
+
+.search-input {
+    flex: 1;
+    height: 100%;
+    border: none;
+    background-color: white;
+    font-size: 1rem;
+    padding: 0 12px;
+    outline: none;
+    color: #333;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.search-icon-container {
+    background-color: #febd69; /* Amazon Orange */
+    height: 100%;
+    width: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-icon-container:hover {
+    background-color: #f3a847;
+}
+
+.search-icon-sprite {
+    width: 32px;
+    height: 34px;
+    background-image: url(https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-2x-reorg-privacy._CB405936311_.png);
+    background-position: -9px -326px;
+    background-size: 400px auto;
+    background-repeat: no-repeat;
+}
+
+/* Language Container */
+.language-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    color: white;
+    /* font-size: 9rem; <-- This is extremely large, changed to a reasonable size */
+    font-size: 1rem; 
+    margin-left: 10px;
+    background-color: transparent;
+}
+
+.language-container select {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-family: Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    outline: none;
+    
+    /* CSS to remove default arrow from select box */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 15px; /* Add padding for space where the arrow was */
+}
+
+/* Sign In Container (Dropdown functionality is within the li.dropdown-hover) */
+.sign-in-container {
+    padding: 10px 5px 10px 5px;
+    color: white;
+    margin-left: 10px;
+    /* Removed redundant p styling as it's now handled by the custom dropdown structure */
+}
+
+/* Returns & Orders Container */
+.return-orders-conainer {
+    padding: 10px 5px 10px 5px;
+    color: white;
+    margin-left: 10px;
+}
+
+.return-orders-conainer p {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.return-orders-conainer > p:nth-child(1) {
+    font-size: 10px;
+}
+
+.return-orders-conainer > p:nth-child(2) {
+    font-weight: bold;
+}
+
+/* Cart Container */
+.cart-container {
+    padding: 0px 5px 5px 0px;
+    color: white;
+    margin-left: 10px;
+}
+
+.cart-icon {
+    width: 59px;
+    height: 100px;
+    background-image: url(https://m.media-amazon.com/images/G/01/gno/sprites/nav-sprite-global-2x-reorg-privacy._CB405936311_.png);
+    background-position: -8px -438px;
+    background-size: 500px auto;
+    background-repeat: no-repeat;
+    display: inline-block;
+    vertical-align: middle;
+    margin-bottom: 20px;
+}
+
+/* ================= HEADER DROPDOWN (Sign In) ================= */
+
+/* Parent LI container for Sign In */
+.nav-item.dropdown-hover {
+    position: relative; /* CRUCIAL for dropdown positioning */
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    /* Inherits border-white:hover styles */
+}
+
+.nav-link {
+    color: white;
+    /* This link is inside the sign-in-container which is background-color: rgb(15, 17, 17) */
+    text-decoration: none;
+    display: block;
+    /* Inherits padding from .nav-item above */
+}
+
+/* The actual dropdown box */
+.dropdown-box {
+    display: none; /* Initial state: hidden */
+    position: absolute;
+    top: 100%; /* Position right below the link */
+    left: 0;
+    background-color: white;
+    width: 600px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    padding: 20px;
+    z-index: 9999; /* Higher z-index to ensure it is always on top */
+}
+
+.dropdown-hover:hover .dropdown-box {
+    display: block; /* Show on hover */
+}
+
+/* Sign-in section */
+.signin-section {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    text-align: center; /* Center buttons and text */
+}
+
+.signin-btn {
+    background-color: #f0c14b;
+    border: 1px solid #a88734;
+    padding: 8px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.signin-btn:hover {
+    background-color: #e5b33e;
+}
+
+.signin-section p {
+    margin-top: 10px;
+    font-size: 12px; /* Adjusted font size */
+    color: #333;
+}
+
+.signin-section a {
+    color: #007185;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+/* Columns */
+.dropdown-columns {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+}
+
+.column h4 {
+    margin-bottom: 10px;
+    font-size: 14px; /* Adjusted font size */
+    color: #111;
+    font-weight: bold;
+}
+
+.column a {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px; /* Adjusted font size */
+    color: #007185;
+    text-decoration: none;
+    transition: color 0.1s;
+}
+
+.column a:hover {
+    color: #c45500; /* Orange hover color like Amazon */
+    text-decoration: underline;
+}
+
+/* ================= NAVIGATION BAR STYLES (Secondary Menu) ================= */
+
+.nav-bar {
+    width: 100%;
+    height: 40px;
+    background-color: #232f3e; /* Amazon dark grey */
+    display: flex;
+    align-items: center;
+}
+
+/* Redefining .container for nav-bar usage to be full width */
+.nav-bar .container {
+    width: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.nav-list {
+    width: 90%;
+    color: #fff;
+    list-style-type: none;
+    display: flex;
+    justify-content: flex-start; /* Aligned left for nav bar */
+    align-items: center;
+    overflow-x: hidden;
+    margin: 0px;
+    padding: 0px;
+}
+
+.nav-item {
+    font-size: 15px;
+    border: 1px solid transparent;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    padding-left: 5px;
+    padding-right: 5px;
+    margin-right: 15px; /* Added spacing between items */
+}
+
+.nav-item:hover {
+    border: 1px solid #ffffff;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-list li a {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* NOTE: .prime-img and related styles below seem to be for a separate/old dropdown, 
+         but kept here as they were provided in the user's CSS */
+.prime-img-hover span {
+    margin-left: 5px;
+    position: relative;
+    bottom: 3px;
+}
+
+.prime-img {
+    /* These styles seem to be for a different/old dropdown and conflict with .dropdown-box */
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: white;
+    height: 440px;
+    width: 350px;
+    position: absolute;
+    z-index: 1;
+    display: none;
+    color: #000;
+    margin-left: -5px;
+    border: 1px solid #ccc;
+    margin-top: 11px;
+    box-shadow: 0 2px 5px rgba(132, 111, 235, 0.1);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.prime-img-hover:hover .prime-img {
+    transition: display 1s;
+    display: block;
+}
+
+/* ... (Remaining styles for buttons, carousel, sidebar, and main content) ... */
+
+
+/* ================= CAROUSEL AND MAIN CONTENT STYLES ================= */
+
+.carousel-conatiner {
+    position: relative;
+    height: 70vh;
+}
+
+.carousel-inner {
+    display: flex;
+    overflow: hidden;
+}
+
+.carousel-item {
+    min-width: 100%;
+    height: 600px;
+    transform: translateX(-100%);
+    transition: transform 0.9s;
+    height: 70vh;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 70vh;
+    object-fit: cover;
+    /* Make sure to use browser prefixes for best compatibility */
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+.carousel-button-container {
+    position: absolute;
+    top: 0;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.slider-btn {
+    border: 1px solid transparent;
+    padding: 100px 20px;
+    font-size: 50px;
+    font-weight: 300;
+    min-height: 300px;
+    background-color: transparent;
+    color: #000;
+}
+
+/* SIDE BAR NAVIGATION */
+#open-nav-sidebar {
+    cursor: pointer;
+}
+
+.sidebar-container-navigation {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    background-color: transparent;
+    transform: translateX(-100%);
+    display: flex;
+    transition: transform 0.3s;
+}
+
+.slidebar-show {
+    transform: translateX(0%);
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.sidebar-left-part {
+    background-color: white;
+    width: 365px;
+    height: 100%;
+    /* Corrected box-sizing to box-shadow for clarity */
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.8); 
+}
+
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    padding-left: 30px;
+    background-color: rgb(19, 25, 33);
+    color: white;
+}
+
+.sidebar-top h2 {
+    font-size: 22px;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar-top i {
+    padding-right: 10px;
+    font-size: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar-item {
+    padding-left: 30px;
+    border-top: 1.5px solid #ccc;
+}
+
+.sidebar-item h2 {
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.sidebar-item p {
+    color: rgb(65, 62, 62);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#sidebar-navigation-close {
+    background-color: transparent;
+    align-self: flex-start;
+    font-size: 30px;
+    border: none;
+    color: white;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.sidebar-wrap {
+    height: 100%;
+    overflow: auto;
+    padding-bottom: 100px;
+}
+
+.sidebar-close-btn {
+    position: absolute;
+    top: 1px;
+    left: 360px;
+    cursor: pointer;
+    width: 40px;
+}
+
+.main {
+    position: relative; /* Changed from absolute to relative for normal document flow */
+    /* top: 360px; <-- Removed this fixed offset */
+    width: 100%;
+    padding: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    min-height: 100vh; /* Changed height to min-height to accommodate content */
+    background-size: cover;
+    background: linear-gradient(
+        to bottom,
+        rgba(157, 241, 241, 0) 0%, 
+        rgba(157, 241, 241, 0.4) 30%, 
+        rgba(157, 241, 241, 0.4) 100% 
+    );
+}
+
+.main-content-container {
+    position: relative; /* Changed from absolute */
+    top: -300px; /* Reduced the negative top to position boxes correctly under the carousel */
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.box {
+    font-family: Arial, Helvetica, sans-serif;
+    width: 24%;
+    height: 430px;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 5px;
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.box h2 {
+    font-size: 20px;
+}
+
+.box img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.box a {
+    text-decoration: none;
+    font-size: 12px;
+    color: rgb(177, 105, 229);
+}
+
+.inner-box-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.box-1 {
+    font-family: Arial, Helvetica, sans-serif;
+    width: 24%;
+    height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: white;
+    padding: 10px;
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.inner-box-container {
+    width: 98%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.box-1 .inner-box {
+    margin-top: 5px;
+    width: 49%;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    text-align: left;
+}
+
+.box-1 h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.box-1 .inner-box img {
+    height: 107px;
+    width: 145px;
+}
+
+.box-1 .inner-box a {
+    margin-top: 3px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 450;
+    color: black;
+}
+
+.box-1 a {
+    text-decoration: none;
+    font-size: 12px;
+    color: rgb(177, 105, 229);
+}
+
+.main-content-container-2 {
+    background-color: #ffffff;
+    width: 100%;
+    height: 300px;
+    position: relative;
+    top: -300px; /* Reduced the negative top */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.main-content-container-2 :nth-child(1) {
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    align-items: center;
+}
+
+.main-content-container-2 :nth-child(1) h2 {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.main-content-container-2 :nth-child(1) a {
+    margin-top: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    color: rgb(177, 105, 229);
+}
+
+.main-content-container-2 ul {
+    width: 100%;
+    margin-top: 0px;
+    padding-left: 14px;
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    overflow-x: hidden;
+    transform: translateX(-0%);
+    /* animation: slide 0.8s ease-in-out; <-- Commented out as keyframes are missing */
+}
+
+.main-content-container-2 ul li a img {
+    height: 211px;
+    width: 186px;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.carousel-btn-container {
+    width: 99%;
+    display: flex;
+    position: absolute;
+    top: 115px;
+    justify-content: space-between;
+}
+
+.slider-btn-2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid transparent;
+    background-color: #ffffff;
+    width: 50px;
+    height: 100px;
+    margin: 5px;
+    opacity: 1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.personalized-recommendations-container {
+    position: relative;
+    top: -250px; /* Adjusted top position to fit content flow */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.personalized-recommendations-container h1 {
+    font-size: 24px;
+}
+
+.personalized-recommendations-container button {
+    background-color: red;
+    border: none;
+    padding: 10px 20px;
+    font-size: 12px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 300px;
+    font-weight: bold;
+}
+
+.personalized-recommendations-container p {
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* ================= FOOTER STYLES ================= */
+
+.footer-container {
+    border-top: 40px solid #878282;
+    font-family: Arial, Helvetica, sans-serif;
+    position: relative; /* Changed from absolute for correct document flow */
+    /* top: 700px; <-- Removed fixed offset */
+    left: 0px;
+    right: 0px;
+    height: 450px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    background-color: #232f3e;
+    color: white;
+}
+
+.footer-content-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 60%;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .search-box-container {
+        max-width: 90%;
+    }
+
+    .search-box-container select {
+        font-size: 0.8rem;
+        width: 50px;
+        min-width: 50px;
+    }
+}
+
+
+
+
+
+
+
+
+/* --- Account Link Trigger (Parent Container) --- */
+.sign-in-container {
+    position: relative; /* CRUCIAL: Establishes the positioning context for the dropdown */
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+/* Ensure the text lines up correctly for the trigger link */
+.account-trigger {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.hello-text {
+    font-size: 12px;
+}
+
+.account-text {
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+/* --- THE DROPDOWN PANEL --- */
+.account-dropdown {
+    /* Positioning and Initial State */
+    display: none; /* Initially hide the box */
+    position: absolute;
+    top: calc(100% + 5px); /* Position right below the trigger link, plus a small margin */
+    right: 0; /* Aligns the right edge of the box to the right edge of the trigger container */
+    width: 420px; /* Width to accommodate the two columns */
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border: 1px solid #ccc;
+    z-index: 1000; /* Must be very high to overlay carousel and other elements */
+    border-radius: 4px;
+    pointer-events: auto; /* Allows mouse interaction */
+}
+
+/* Show the dropdown on hover of the entire container */
+.sign-in-container:hover .account-dropdown {
+    display: block;
+}
+
+/* --- Dropdown Header (Sign In Button Area) --- */
+.dropdown-header {
+    background-color: #f7f7f7;
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.sign-in-button {
+    background-color: #ffd814; /* Amazon yellow */
+    border: 1px solid #fcd200;
+    color: #0f1111;
+    padding: 8px 30px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    max-width: 180px;
+    margin-bottom: 5px;
+}
+
+.new-customer {
+    font-size: 12px;
+    color: #555;
+    margin: 0;
+}
+.new-customer a {
+    color: #007185;
+}
+
+/* --- Dropdown Content (Two Columns) --- */
+.dropdown-columns {
+    display: flex;
+    padding: 10px 0;
+}
+
+.column {
+    padding: 10px 15px;
+}
+
+.your-lists {
+    width: 45%; /* Smaller column for lists */
+    border-right: 1px solid #eee;
+}
+
+.your-account {
+    width: 55%; /* Wider column for account options */
+}
+
+.column h4 {
+    font-size: 14px;
+    font-weight: bold;
+    color: #0f1111;
+    margin: 0 0 10px 0;
+}
+
+.column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.column li {
+    margin-bottom: 2px;
+    /* Use a disc for the list items as shown in your image */
+    list-style-type: disc;
+    margin-left: 15px; 
+}
+
+.column li a {
+    display: block;
+    padding: 2px 0;
+    font-size: 13px;
+    color: #007185; /* Changed link color for visibility */
+    white-space: nowrap;
+}
+.column li a:hover {
+    color: #ff9900; 
+    text-decoration: underline;
+}

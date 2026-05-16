@@ -1,0 +1,238 @@
+/* jewellery_styles.css */
+
+/* --- Base Styles --- */
+body {
+    font-family: Garamond, serif; /* Elegant serif font */
+    margin: 0;
+    padding: 0;
+    background-color: #fcfcfc; /* Off-white background */
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: #0f1111;
+}
+
+/* --- Header & Navigation --- */
+.jewellery-header {
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+}
+
+.header-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.logo {
+    font-family: 'Times New Roman', serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #444;
+}
+
+.main-nav a {
+    margin: 0 15px;
+    font-size: 15px;
+    text-transform: uppercase;
+    color: #444;
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.main-nav a:hover {
+    border-bottom: 2px solid #b8860b; /* Gold accent */
+}
+
+.user-icons a {
+    color: #444;
+    margin-left: 20px;
+    font-size: 18px;
+    transition: color 0.2s;
+}
+.user-icons a:hover {
+    color: #b8860b;
+}
+
+/* --- Main Layout --- */
+.container {
+    max-width: 1300px;
+    margin: 30px auto;
+    display: flex;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+/* --- Sidebar Filtering --- */
+.filter-sidebar {
+    width: 250px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    align-self: flex-start;
+}
+
+.filter-sidebar h1 {
+    font-size: 1.5em;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.filter-box h3 {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.filter-box ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+.filter-box li {
+    padding: 5px 0;
+    font-size: 14px;
+}
+.price-slider {
+    width: 100%;
+}
+
+/* --- Product Listing --- */
+.main-content {
+    flex-grow: 1;
+}
+
+.section-title {
+    font-size: 2em;
+    color: #111;
+    margin-bottom: 15px;
+}
+
+.listing-info {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* --- Product Grid & Cards --- */
+.product-grid {
+    display: grid;
+    /* 3 columns for spacious, high-end display */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 30px;
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.product-card:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    border-color: #e0e0e0;
+}
+
+.image-wrapper {
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f9f9f9;
+    margin-bottom: 10px;
+}
+
+.product-card img, .product-card .image-wrapper {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #b8860b; /* Gold Accent */
+    color: white;
+    padding: 4px 10px;
+    font-size: 0.8em;
+    font-weight: bold;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-details {
+    padding: 5px 10px 10px;
+}
+
+.product-card h3 {
+    font-size: 1.1em;
+    margin: 0 0 5px 0;
+    color: #111;
+    font-weight: normal;
+}
+
+.product-card .price {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #b12704; /* Classic price red */
+    margin-top: auto; 
+    margin-bottom: 15px;
+}
+
+/* --- Buttons/Actions --- */
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-primary-jewel, .btn-secondary-jewel {
+    display: block;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    flex-grow: 1;
+    transition: background-color 0.2s, border-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.btn-primary-jewel {
+    background-color: #0f1111; /* Black primary button */
+    color: white;
+}
+.btn-primary-jewel:hover {
+    background-color: #333;
+}
+
+.btn-secondary-jewel {
+    background-color: white;
+    color: #0f1111;
+    border: 1px solid #0f1111;
+}
+.btn-secondary-jewel:hover {
+    background-color: #f0f0f0;
+}

@@ -1,0 +1,557 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/indexx.css'%}">
+    <link rel="icon" href="https://i.pinimg.com/originals/01/ca/da/01cada77a0a7d326d85b7969fe26a728.jpg" type="image/x-icon">
+    <title>Online Shopping site in India: Shop Online for Mobiles, Books, Watches, Shoes and More - Amazon.in</title>
+</head>
+<body>
+    <header class="header" id="main-header">
+        <div class="container">
+            <div class="logo-container border-white">
+                <div class="amazon-logo"></div>
+                
+            </div>
+            <div class="delivery-info-wrapper border-white">
+                <p class="delivery-greeting"></p>
+                <div class="location-info-section">
+           <a href="{% url 'profile_address' %}" 
+   style="display: flex; align-items: center; justify-content: center; 
+          text-decoration: none; color: inherit; width: 100%; height: 100%;">
+    <i class="fa-solid fa-location-dot location-pin-icon" style="margin-right: 8px;"></i>
+    <p class="address-text" style="margin: 0;">Updated Address</p>
+</a>
+
+</a>
+
+            </div>
+            </div>
+            <div class="search-box-container">
+                <select>
+                    <option value="All">All</option>
+                    <option value="Books">Books</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Home">Home</option>
+                </select>
+                <input type="text" placeholder="Search Amazon.in" class="search-input" alt="Search Amazon.in" id="searchInput">
+                <div class="search-icon-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon-sprite"></i>
+                </div>
+            </div>
+            <div class="language-container border-white">
+            <select>
+                <option value="English">🇮🇳 English</option>
+                
+            </select>
+        </div>
+        <div class="sign-in-container border-white">
+            
+       <li class="nav-item dropdown-hover">
+  <a href="javascript:void(0);" class="nav-link">Hello, sign in</a>
+
+  <div class="dropdown-box">
+    <div class="signin-section">
+      <button class="signin-btn">Sign In</button>
+      <p>New customer? <a href="#">Start here.</a></p>
+    </div>
+
+    <div class="dropdown-columns">
+      <div class="column">
+        <h4>Your Lists</h4>
+        <a href="#">Create a Wish List</a>
+        <a href="#">Wish from Any Website</a>
+        <a href="#">Baby Wishlist</a>
+        <a href="#">Discover Your Style</a>
+        <a href="#">Explore Showroom</a>
+      </div>
+
+      <div class="column">
+        <h4>Your Account</h4>
+        <a href="#">Your Account</a>
+        <a href="#">Your Orders</a>
+        <a href="#">Your Wish List</a>
+        <a href="#">Keep shopping for</a>
+        <a href="#">Your Recommendations</a>
+        <a href="#">Your Subscribe & Save Items</a>
+        <a href="#">Memberships & Subscriptions</a>
+        <a href="#">Your Seller Account</a>
+        <a href="#">Manage Your Content and Devices</a>
+        <a href="#">Register for a free Business Account</a>
+      </div>
+    </div>
+  </div>
+</li>
+
+        </div>
+        <div class="return-orders-conainer border-white">
+            <p>Returns</p>
+            <p>& Orders</p>
+        </div>
+
+          <a href="{% url 'view_cart' %}">
+  <div class="cart-container border-white">
+    <img src="{% static 'img/cart.jpg' %}" alt="Cart" class="cart-icon">
+  </div>
+</a>
+
+<style>
+.cart-container {
+  width: 45px;
+  height: 45px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  transition: 0.3s;
+}
+.cart-container:hover {
+  transform: scale(1.05);
+}
+.cart-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
+
+
+
+        <a href="{% url 'profile_dashboard' %}">
+  <div class="cart-container border-white">
+    <img src="{% static 'img/profile.jpg' %}" alt="Profile" class="cart-icon">
+  </div>
+</a>
+
+<style>
+.cart-container {
+  width: 45px;
+  height: 45px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  transition: 0.3s;
+}
+.cart-container:hover {
+  transform: scale(1.05);
+}
+.cart-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
+
+
+
+
+    </div>
+    </header>
+    
+    <nav class="nav-bar">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item" id="open-nav-sidebar"><a href="#">
+                    <span class="open-nav-slider" style="display: flex; align-items: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style="width: 24px; height: 22px; margin-right: 8px;">
+                            <path fill="white" d="M96 160C96 142.3 110.3 128 128 128L512 128C529.7 128 544 142.3 544 160C544 177.7 529.7 192 512 192L128 192C110.3 192 96 177.7 96 160zM96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320zM544 480C544 497.7 529.7 512 512 512L128 512C110.3 512 96 497.7 96 480C96 462.3 110.3 448 128 448L512 448C529.7 448 544 462.3 544 480z"/>
+                        </svg>
+            
+                </a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='menu' %}">Menu</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='toys' %}">Toy's</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='watch' %}">Watch</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='shoes' %}">Shoes</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='mobiles' %}">Mobiles</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='today' %}">Today's Deals</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='leptop' %}">Leptop</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='books' %}">Books</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='fashion' %}">Fashion</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='bags' %}">Bags</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='electronics' %}">Electronics</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='grocery' %}">Glosery</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='beuty' %}">Beuty</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='kitchen' %}">Kitchen</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='jewellery' %}">Jewellery</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='Gym' %}">Gym</a></li>
+                <li class="nav-item"><a href="{% url 'category_products' category='Sports' %}">Sports</a></li>
+                <li class="nav-item"><a href="{% url 'profile_dashboard' %}">profile</a></li>
+
+              </li>
+            </ul>
+        </div>
+        </nav>
+
+    </nav>
+
+
+    
+
+    <section>
+        <div id="carouselExampleControls" class="carousel-conatiner">
+            <div class="carousel-inner">
+                <div class="carousel-item">
+                    <img src="{% static 'img/imge83.jpg' %}"  alt="...">
+                </div>
+            <div class="carousel-item">
+                    <img src="{% static 'img/imge5.jpgs' %}"alt="...">
+            </div>
+                <div class="carousel-item">
+                    <img src="{% static 'img/imge6.jpg' %}" alt="...">
+            </div>
+                <div class="carousel-item">
+                    <img src="{% static 'img/imge7.jpg' %}"alt="...">
+            </div>
+            <div class="carousel-item">
+                    <img src="{% static 'img/imge8.jpg' %}"alt="...">
+            </div>
+            <div class="carousel-item">
+                    <img src="{% static 'img/imge9.jpg' %}"  alt="...">
+                </div>
+            <div class="carousel-item">
+                    <img src="{% static 'img/imge10.jpgs' %}"alt="...">
+            </div>
+                <div class="carousel-item">
+                    <img src="{% static 'img/imge11.jpg' %}" alt="...">
+            </div>
+                <div class="carousel-item">
+                    <img src="{% static 'img/imge12.jpg' %}"alt="...">
+            </div>
+            <div class="carousel-item">
+                    <img src="{% static 'img/imge13.jpg' %}"alt="...">
+            </div>
+            <div class="carousel-item">
+                    <img src="{% static 'img/imge14.jpg' %}"  alt="...">
+                </div>
+            <div class="carousel-item">
+                    <img src="{% static 'img/imge15.jpgs' %}"alt="...">
+            </div>
+                <div class="carousel-item">
+                    <img src="{% static 'img/imge16.jpg' %}" alt="...">
+            </div>
+                <div class="carousel-item">
+                    <img src="{% static 'img/imge17.jpg' %}"alt="...">
+            </div>
+            </div>
+            <div class="carousel-button-container">
+                <button class="slider-btn" id="prevBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="rgb(12, 51, 83)" style="width:140px; height:50px;"
+                    viewBox="0 0 640 640" height="20vh" width="120px" >
+                    <path d="M541.1 114.6C548.5 130.6 541.5 149.7 525.5 157.1L172.4 320L525.4 483C541.4 490.4 548.5 509.4 541 525.5C533.6 541.6 514.7 548.5 498.6 541.1L82.6 349.1C71.3 343.9 64 332.5 64 320C64 307.5 71.3 296.2 82.6 290.9L498.6 99C514.7 91.6 533.8 98.6 541.1 114.6z"/></svg>
+                </button>
+
+
+                <button class="slider-btn" id="nextBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="rgb(12, 51, 83)" style="width:140px; height:50px;"
+                    viewBox="0 0 640 640" height="20vh" width="50px">
+                    <path d="M98.9 114.6C91.5 130.6 98.5 149.7 114.5 157.1L467.6 320L114.6 483C98.6 490.4 91.5 509.4 99 525.5C106.5 541.6 125.4 548.5 141.5 541.1L557.5 349.1C568.8 343.9 576.1 332.5 576.1 320C576.1 307.5 568.8 296.2 557.5 290.9L141.4 99C125.4 91.6 106.3 98.6 98.9 114.6z"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+   
+<main class="main">
+    <div class="main-content-container">
+
+        <div class="box">
+            <h2>Get Sale ready | Exciting offers on the way</h2>
+            <a href="#" style="text-decoration: none;"><img src="{% static 'img/imge18.jpg' %}" alt="Sale"/></a>
+            <span>Explore Now</span> 
+        </div>
+
+        <div class="box-1">
+            <h2>Revamp your home in style</h2>
+            <div class="inner-box-container">
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge19.jpg' %}" alt="Cushion covers"/>
+                    <span>Cushion covers, bedsheets & more</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge20.jpg' %}" alt="Vases"/>
+                    <span>Figurines, vases & more</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge21.jpg' %}" alt="Storage"/>
+                    <span>Home storage</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge22.jpg' %}" alt="Lighting"/>
+                    <span>Lighting solutions</span>
+                </a>
+            </div>
+            <span>Explore Now</span>
+        </div>
+
+        <div class="box-1">
+            <h2>Appliances for your home | Up to 55% off</h2>
+            <div class="inner-box-container">
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge23.jpg' %}" alt="AC"/>
+                    <span>Air conditioners</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge24.jpg' %}" alt="Refrigerator"/>
+                    <span>Refrigerators</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge25.jpg'}" alt="Microwave"/>
+                    <span>Microwaves</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge26.jpg' %}" alt="Washing machine"/>
+                    <span>Washing machines</span>
+                </a>
+            </div>
+            <a href="#" style="text-decoration: none;">See all</a>
+        </div>
+
+        <div class="box-1">
+            <h2>Under ₹499 | Deals on home improvement essentials</h2>
+            <div class="inner-box-container">
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge27.jpg' %}" alt="Cleaning"/>
+                    <span>Under ₹199 | Cleaning supplies</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge28.jpg' %}" alt="Bathroom"/>
+                    <span>Under ₹399 | Bathroom accessories</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge29.jpg' %}" alt="Tools"/>
+                    <span>Under ₹499 | Home Tools</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge30.jpg' %}" alt="Wallpapers"/>
+                    <span>Under ₹299 | Wallpapers</span>
+                </a>
+            </div>
+            <span>Explore Now</span>
+        </div>
+
+        <div class="box-1">
+            <h2>Starting ₹149 | Headphones</h2>
+            <div class="inner-box-container">
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge31.jpg' %}" alt="Boat"/>
+                    <span>Starting ₹290 | Boat</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge32.jpg' %}" alt="Boult"/>
+                    <span>Starting ₹350 | Boult</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge33.jpg' %}" alt="Noise"/>
+                    <span>Starting ₹650 | Noise</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge34.jpg' %}" alt="Zebronics"/>
+                    <span>Starting ₹560 | Zebronics</span>
+                </a>
+            </div>
+            <a href="#" style="text-decoration: none;">See all Offers</a>
+        </div>
+
+        <div class="box-1">
+            <h2>Automotive essentials | Up to 60% off</h2>
+            <div class="inner-box-container">
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge35.jpg' %}" alt="Cleaning accessories"/>
+                    <span>Cleaning accessories</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge36.jpg' %}" alt="Tyre"/>
+                    <span>Tyre & rim care</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge37.jpg' %}" alt="Helmet"/>
+                    <span>Helmets</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge38.jpg' %}" alt="Vacuum"/>
+                    <span>Vacuum cleaner</span>
+                </a>
+            </div>
+            <span>Explore Now</span>
+        </div>
+
+        <div class="box-1">
+            <h2>Starting ₹199 | Amazon Brands & more</h2>
+            <div class="inner-box-container">
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge39.jpg' %}" alt="Bedsheets"/>
+                    <span>Starting ₹199 | Bedsheets</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge40.jpg' %}" alt="Curtains"/>
+                    <span>Starting ₹199 | Curtains</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge41.jpg' %}" alt="Ironing"/>
+                    <span>Minimum 40% off | Ironing board & more</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge41.jpg' %}" alt="Decor"/>
+                    <span>Up to 60% off | Home decor</span>
+                </a>
+            </div>
+            <a href="#" style="text-decoration: none;">See More</a>
+        </div>
+
+        <div class="box-1">
+            <h2>Up to 50% off | Baby care & toys | Amazon Brands</h2>
+            <div class="inner-box-container">
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge42.jpg' %}" alt="Diapers"/>
+                    <span>Up to 50% off | Baby diapers & wipes</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge43.jpg' %}" alt="Ride ons"/>
+                    <span>Up to 50% off | Ride ons</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge44.jpg' %}" alt="RC cars"/>
+                    <span>Starting ₹649 | RC cars</span>
+                </a>
+                <a href="#" class="inner-box" style="text-decoration: none;">
+                    <img src="{% static 'img/imge45.jpg' %}" alt="Safety"/>
+                    <span>Up to 50% off | Baby safety essentials</span>
+                </a>
+            </div>
+            <a href="#" style="text-decoration: none;">See all offers</a>
+        </div>
+    </div>
+
+    <div class="main-content-container-2">
+        <div>
+            <h2>Starting ₹70,348 | Set off on your next great ride</h2>
+            <a href="#" style="text-decoration: none;">See all offers</a>
+        </div>
+        <ul class="carousel-track">
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge46.jpg' %}" style="width:230px;"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge47.jpg' %}" width="150"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge48.jpg' %}" style="width:240px;"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge49.jpg' %}" style="width:125px;"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge50.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge51.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge52.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge53.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge54.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge55.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge56.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge57.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge58.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge59.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge60.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge61.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge62.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge63.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge64.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge65.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge66.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge67.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge68.jpg' %}"/></a></li>
+            <li class="today-deal-products"><a href="#" style="text-decoration: none;"><img src="{% static 'img/imge69.jpg' %}"/></a></li>
+        </ul>
+
+        <div class="carousel-btn-container">
+            <button class="slider-btn-2 slider-btn-prev" style="border-top-right-radius:5px; border-bottom-right-radius:5px;" id="prevBtn-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="rgb(12, 51, 83)" style="width:80px; height:40px;"
+                    viewBox="0 0 640 640" height="20vh" width="80px">
+                    <path d="M541.1 114.6C548.5 130.6 541.5 149.7 525.5 157.1L172.4 320L525.4 483C541.4 490.4 548.5 509.4
+                    541 525.5C533.6 541.6 514.7 548.5 498.6 541.1L82.6 349.1C71.3 343.9 64 332.5 64 320C64 307.5 71.3
+                    296.2 82.6 290.9L498.6 99C514.7 91.6 533.8 98.6 541.1 114.6z"/>
+                </svg>
+            </button>
+            <button class="slider-btn-2 slider-btn-next" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px;" id="nextBtn-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="rgb(12, 51, 83)" style="width:80px; height:40px;"
+                viewBox="0 0 640 640" height="20vh" width="80px">
+                <path d="M98.9 114.6C91.5 130.6 98.5 149.7 114.5 157.1L467.6 320L114.6 483C98.6 490.4 91.5 509.4 99 
+                525.5C106.5 541.6 125.4 548.5 141.5 541.1L557.5 349.1C568.8 343.9 576.1 332.5 576.1 320C576.1 307.5 
+                568.8 296.2 557.5 290.9L141.4 99C125.4 91.6 106.3 98.6 98.9 114.6z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+
+
+        <div class="personalized-recommendations-container">
+            {% if user.is_authenticated %}
+                <h2>Welcome, {{ user.username }}</h2>
+                <a href="{% url 'logout' %}">
+                    <button>logout</button>
+                </a>
+            {% endif %}
+            <a href="{% url 'login' %}">
+    <button>Sign in</button>
+</a>
+
+<a href="{% url 'seller_login' %}">
+    <button>As You Seller ?</button>
+</a>  
+<a href="{% url 'delivery_login' %}">
+    <button>As You Delivery  ?</button>
+</a>          
+        </div>
+        
+
+        <footer class="footer-container">
+            <div class="footer-content-content">
+                <div class="footer-content">
+                    <h1>Get to Know Us</h1>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press Releases</a></li>
+                        <li><a href="#">Amazon Cares</a></li>
+                        <li><a href="#">Gift a Smile</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-content">
+                    <h1>Connect with Us</h1>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-content">
+                    <h1>Make Money with Us</h1>
+                    <ul>
+                        <li><a href="#">Sell on Amazon</a></li>
+                        <li><a href="#">Sell under Amazon Accelerator</a></li>
+                        <li><a href="#">Protect and Build Your Brand</a></li>
+                        <li><a href="#">Amazon Global Selling</a></li>
+                        <li><a href="#">Supply to Amazon</a></li>
+                        <li><a href="#">Become an Affiliate</a></li>
+                        <li><a href="#">Fulfilment by Amazon</a></li>
+                        <li><a href="#">Advertise Your Products</a></li>
+                        <li><a href="#">Amazon Pay on Merchants</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-content">
+                    <h1>Let Us Help You</h1>
+                    <ul>
+                        <li><a href="#">Your Account</a></li>
+                        <li><a href="#">Returns Centre</a></li>
+                        <li><a href="#">Recalls and Product Safety Alerts</a></li>
+                        <li><a href="#">100% Purchase Protection</a></li>
+                        <li><a href="#">Amazon App Download</a></li>
+                        <li><a href="#">Help</a></li>
+                    </ul>
+                </div>
+            </div>
+    </footer>
+    </main>
+
+    
+    <script src="{% static 'js/index.js'%}"></script>
+    
+</body>
+</html>

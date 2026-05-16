@@ -1,0 +1,294 @@
+/* --- 1. General & Layout Reset (Neutral Background) --- */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* NEW BACKGROUND: Neutral light gray for a clean, versatile aesthetic */
+    background-color: #f4f7f6; 
+    color: #333;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    /* Standard action blue */
+    color: #1e90ff; 
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #006dd9;
+}
+
+h2, h3, h4 {
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+/* --- 2. Header --- */
+.header {
+    background-color: #ffffff; /* Clean white header */
+    color: #333;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 800;
+    color: #e74c3c; /* A strong primary accent color (Red/Orange) */
+}
+
+.search-box {
+    display: flex;
+    flex-grow: 1;
+    max-width: 500px;
+    margin: 0 20px;
+}
+
+.search-box input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    width: 100%;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart {
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    padding: 10px;
+    font-size: 1.2em;
+}
+
+/* --- 3. Main Content Layout (CSS GRID) --- */
+.main-container {
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+}
+
+/* --- 4. Sidebar Filters (ASIDE) --- */
+.sidebar {
+    padding: 20px;
+    background-color: #ffffff; 
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    height: fit-content;
+}
+
+.sidebar h3 {
+    font-size: 1.6em;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+    color: #34495e;
+}
+
+.filter-section {
+    margin-bottom: 25px;
+}
+
+.filter-section h4 {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    margin-bottom: 5px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 5px 0;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.sidebar a:hover {
+    font-weight: 600;
+    color: #1e90ff;
+}
+
+/* --- 5. Product Listing Area --- */
+.products h2 {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #e74c3c; 
+}
+
+/* Internal Grid for Product Cards */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* --- 6. Individual Product Card --- */
+.product-card {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 1.2em;
+    margin-top: 5px;
+    flex-grow: 1; 
+    color: #34495e;
+}
+
+.product-card .desc {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    margin: 5px 0 15px 0;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+.product-card .price {
+    font-size: 1.7em;
+    color: #e74c3c; 
+    font-weight: 700;
+    margin: 10px 0 20px 0;
+}
+
+/* --- 7. Action Buttons --- */
+.btn, .Buy-Now-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+    transition: background-color 0.2s;
+}
+
+.btn { /* Add to Cart */
+    background-color: #1e90ff; 
+    color: white;
+}
+
+.btn:hover {
+    background-color: #006dd9;
+}
+
+.Buy-Now-btn {
+    background-color: #2ecc71; /* Green for Buy Now */
+    color: white;
+}
+
+.Buy-Now-btn:hover {
+    background-color: #27ae60;
+}
+
+/* --- 8. Responsiveness --- */
+@media (max-width: 900px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+    
+    .sidebar {
+        order: -1; 
+    }
+
+    /* Make filters horizontal on mobile */
+    .filter-section {
+        display: inline-block;
+        margin-right: 20px;
+    }
+    
+    .sidebar h3 {
+        display: none; /* Hide main Filters title */
+    }
+
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: space-around;
+        padding: 15px;
+    }
+
+    .filter-section {
+        flex: 1 1 30%; /* Allow sections to wrap */
+        min-width: 120px;
+        margin-bottom: 0;
+    }
+
+    .filter-section h4 {
+        font-size: 1em;
+        margin-bottom: 5px;
+        color: #e74c3c;
+    }
+
+    .sidebar ul {
+        display: none; /* Hide lists by default, could use JS toggle */
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr 1fr; 
+        gap: 15px;
+    }
+    .product-card {
+        padding: 15px;
+    }
+    
+    .header {
+        flex-wrap: wrap;
+    }
+    .search-box {
+        order: 3;
+        margin: 10px 0;
+        width: 100%;
+    }
+}

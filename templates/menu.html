@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Categories (Desktop View)</title>
+    <link rel="stylesheet" href="{% static 'css/Menu.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="category-page-container">
+        
+        <div class="amazon-header-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo" style="height: 30px;">
+        </div>
+
+        <div class="main-content-area">
+            
+            <aside class="sidebar-categories">
+                <h3>Top Picks</h3>
+                <div class="sidebar-list">
+                    
+                    <a href="#" class="sidebar-item active">
+                        <i class="fas fa-wallet" style="color:#ff9900; font-size: 24px;"></i>
+                        <span>Amazon Pay</span>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-mobile-alt" style="color:#007185; font-size: 24px;"></i>
+                        <span>Mobiles & Electronics</span>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-box-open" style="color:#a04000; font-size: 24px;"></i>
+                        <span>Amazon Bazaar</span>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-tags" style="color:#c51818; font-size: 24px;"></i>
+                        <span>Deals & Savings</span>
+                    </a>
+
+                    <a href="#" class="sidebar-item">
+                        <i class="fas fa-shopping-basket" style="color:#21a14c; font-size: 24px;"></i>
+                        <span>Groceries & More</span>
+                    </a>
+
+                </div>
+            </aside>
+
+            <main class="category-grid-container">
+                <h3>Top Categories For You</h3>
+                
+                <div class="category-grid">
+                    
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/iphone-x.png" alt="Mobiles">
+                        <span>Mobiles</span>
+                    </a>
+
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/t-shirt.png" alt="Fashion">
+                        <span>Fashion</span>
+                    </a>
+
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/electrical-outlet.png" alt="Electronics">
+                        <span>Electronics</span>
+                    </a>
+                    
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/travel-bag.png" alt="Travel">
+                        <span>Travel</span>
+                    </a>
+
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/discount.png" alt="Deals">
+                        <span>Deals</span>
+                    </a>
+
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/home.png" alt="Home">
+                        <span>Home</span>
+                    </a>
+                    
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/shopping-cart--v1.png" alt="Everyday Needs">
+                        <span>Everyday Needs</span>
+                    </a>
+
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/bill.png" alt="Bills and Recharges">
+                        <span>Bills and Recharges</span>
+                    </a>
+                    
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/makeup-brush.png" alt="Beauty">
+                        <span>Beauty</span>
+                    </a>
+
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/washing-machine.png" alt="Appliances">
+                        <span>Appliances</span>
+                    </a>
+                    
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/sofa.png" alt="Furniture">
+                        <span>Furniture</span>
+                    </a>
+
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/toy-car.png" alt="Kids & Toys">
+                        <span>Kids & Toys</span>
+                    </a>
+
+                    <h3 class="explore-more-title">Explore More</h3>
+                    
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/amazon-prime.png" alt="Prime">
+                        <span>Prime</span>
+                    </a>
+                    <a href="#" class="category-item">
+                        <img src="https://img.icons8.com/color/96/000000/business.png" alt="Business">
+                        <span>Business</span>
+                    </a>
+                </div>
+            </main>
+        </div>
+
+        <footer class="bottom-nav-bar">
+            <a href="#"><i class="fas fa-home"></i> Home</a>
+            <a href="#"><i class="fas fa-user"></i> You</a>
+            <a href="#"><i class="fas fa-wallet"></i> Wallet</a>
+            <a href="#"><i class="fas fa-shopping-cart"></i> Cart</a>
+            <a href="#" class="active"><i class="fas fa-bars"></i> Menu</a>
+            <a href="#"><i class="fas fa-ellipsis-h"></i> Rufus</a>
+        </footer>
+    </div>
+</body>
+</html>

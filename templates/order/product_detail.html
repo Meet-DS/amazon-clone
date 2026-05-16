@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ product.name }}</title>
+  <link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+</head>
+<body>
+  <div class="product-container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="{{ message.tags }}-message">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <h1>{{ product.name }}</h1>
+
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% endif %}
+
+    <p>{{ product.description }}</p>
+    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+    <p><strong>Available Stock:</strong> {{ product.stock }}</p>
+
+    <form action="{% url 'buy_now' product.id %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      <label>
+        Quantity:
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+      </label>
+      <button type="submit" class="buy-now-btn"> Process To Buy </button>
+    </form>
+
+    <a href="{% url 'homepage' %}" class="back-link">← Back to Shop</a>
+  </div>
+</body>
+</html>

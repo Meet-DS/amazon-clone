@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Partner Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/delivery_dashboard.css' %}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>🚚 Delivery Dashboard</h1>
+
+        {% if orders %}
+            {% for order in orders %}
+            <div class="order-card">
+                <div class="order-header">
+                    <strong>Order #{{ order.id }}</strong>
+                    <span class="status">{{ order.status }}</span>
+                </div>
+
+                <div class="order-body">
+                    <img src="{{ order.product.image.url }}" class="product-image" alt="{{ order.product.name }}">
+                    <p><b>Product:</b> {{ order.product.name }}</p>
+                    <p><b>Customer:</b> {{ order.user.username }}</p>
+                    <p><b>Address:</b> {{ order.address }}</p>
+                    <p><b>Payment:</b> {{ order.payment_method }}</p>
+                    <p><b>Total:</b> ₹{{ order.total_amount }}</p>
+                    <p><b>Date:</b> {{ order.created_at|date:"M d, Y h:i A" }}</p>
+                </div>
+
+                <div class="order-actions">
+                    {% if order.status != 'Delivered' %}
+                        <a href="{% url 'update_delivery_status' order.id 'Confirmed' %}" class="btn">Mark Confirmed</a>
+                        <a href="{% url 'update_delivery_status' order.id 'Shipped' %}" class="btn">Mark Shipped</a>
+                        <a href="{% url 'update_delivery_status' order.id 'Delivered' %}" class="btn delivered">Mark Delivered</a>
+                    {% else %}
+                        <span class="done">✅ Delivered</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No orders assigned yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

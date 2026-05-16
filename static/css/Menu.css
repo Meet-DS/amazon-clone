@@ -1,0 +1,238 @@
+/* --- 1. General & Layout Reset --- */
+:root {
+    --color-amazon-dark: #232f3e; /* Dark Navy for text */
+    --color-amazon-teal: #007185; /* Dark Teal/Blue for links */
+    --color-amazon-orange: #ff9900; /* Amazon Orange for active state */
+    --color-background-white: lightgray; 
+    --color-background-light: gray; /* Light grey page background for contrast */
+    --color-border-light: #e0e0e0;
+}
+
+body {
+    font-family: 'Amazon Ember', 'Inter', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background-light); /* Set the requested background color */
+    color: var(--color-amazon-dark);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-amazon-teal);
+    transition: color 0.2s;
+}
+
+/* --- 1.5 Amazon Header Logo (New addition for consistency with your image) --- */
+.amazon-header-logo {
+    text-align: center;
+    padding: 20px 0 10px 0; /* Adjusted padding to bring logo closer to content */
+}
+
+.amazon-header-logo img {
+    width: 100px; /* Standard Amazon logo width */
+    height: auto;
+}
+
+/* --- 2. Main Page Container Layout --- */
+.category-page-container {
+    max-width: 1200px;
+    margin: 20px auto; /* Reduced margin-top for closer logo */
+    background-color: var(--color-background-white);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.main-content-area {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Sidebar | Main Grid */
+    gap: 30px;
+    padding-bottom: 20px;
+}
+
+/* --- 3. Sidebar (Top Picks) --- */
+.sidebar-categories {
+    padding-right: 20px;
+    border-right: 1px solid var(--color-border-light);
+}
+
+.sidebar-categories h3 {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--color-amazon-teal);
+    color: var(--color-amazon-dark);
+}
+
+.sidebar-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    color: var(--color-amazon-dark);
+    font-size: 1em;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-item img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    margin-right: 15px;
+}
+
+.sidebar-item:hover {
+    background-color: #f0f2f5; /* Light grey hover */
+    color: var(--color-amazon-teal);
+}
+
+.sidebar-item.active {
+    background-color: #e3f2fd; /* Light blue background for active */
+    color: var(--color-amazon-teal);
+    border-left: 4px solid var(--color-amazon-teal);
+    padding-left: 6px;
+}
+
+
+/* --- 4. Main Category Grid --- */
+.category-grid-container h3 {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--color-amazon-dark);
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--color-amazon-orange);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); /* Min 130px wide items */
+    gap: 20px;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    border: 1px solid var(--color-border-light);
+    border-radius: 8px;
+    background-color: var(--color-background-white);
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.category-item:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: var(--color-amazon-orange);
+}
+
+.category-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.category-item span {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--color-amazon-dark);
+}
+
+.explore-more-title {
+    grid-column: 1 / -1; /* Span the full width */
+    margin-top: 25px;
+    font-size: 1.3em !important;
+    border-bottom: 1px solid var(--color-border-light) !important;
+}
+
+/* --- 5. Bottom Navigation Bar (Mobile-style footer) --- */
+.bottom-nav-bar {
+    display: none; /* Hide on desktop for a cleaner look */
+    /* @media queries will make this visible on mobile */
+    background-color: var(--color-background-white);
+    border-top: 1px solid var(--color-border-light);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 6. Responsiveness --- */
+@media (max-width: 992px) {
+    .main-content-area {
+        grid-template-columns: 1fr; /* Stack sidebar and grid */
+    }
+    
+    .category-page-container {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 10px;
+    }
+    
+    .sidebar-categories {
+        border-right: none;
+        padding-right: 0;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--color-border-light);
+    }
+    
+    .sidebar-list {
+        flex-direction: row; /* Horizontal scrolling top bar */
+        overflow-x: scroll;
+        white-space: nowrap;
+        padding-bottom: 5px;
+    }
+    
+    .sidebar-item {
+        flex-shrink: 0;
+        width: 120px;
+        flex-direction: column;
+        text-align: center;
+        padding: 8px 5px;
+        margin: 0 5px;
+        border: 1px solid #ddd;
+    }
+
+    .sidebar-item span {
+        font-size: 0.8em;
+    }
+    
+    /* Make mobile footer visible */
+    .bottom-nav-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        justify-content: space-around;
+        padding: 8px 0;
+        z-index: 1000;
+    }
+
+    .bottom-nav-bar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 0.7em;
+        color: #555;
+    }
+
+    .bottom-nav-bar a.active {
+        color: var(--color-amazon-orange);
+    }
+    
+    .bottom-nav-bar i {
+        font-size: 1.2em;
+        margin-bottom: 2px;
+    }
+}

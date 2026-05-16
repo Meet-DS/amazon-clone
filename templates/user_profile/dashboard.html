@@ -1,0 +1,149 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Account | {{ request.user.username }}</title>
+    <link rel="stylesheet" href="{% static 'css/profilee.css' %}"> 
+</head>
+<body>
+    <header class="profile-header">
+        <h1>Your Account</h1>
+    </header>
+
+    <div class="profile-container">
+        <aside class="profile-sidebar">
+            <div class="user-info">
+                
+                
+                <h2>Hello, {{ request.user.first_name|default:request.user.username|title }}</h2> 
+                <p>{{ request.user.email }}</p>
+            </div>
+            
+            <nav class="profile-nav">
+                <ul>
+                    <li class="{% if active_tab == 'dashboard' or not active_tab %}active{% endif %}">
+                        <a href="{% url 'profile_dashboard' %}">Your Profile (Dashboard)</a>
+                    </li>
+                    
+                    <li class="{% if active_tab == 'orders' %}active{% endif %}">
+                        <a href="{% url 'my_orders'%}">Your Orders</a>
+                    </li>
+                    
+                    <li class="{% if active_tab == 'security' %}active{% endif %}">
+                        <a href="{% url 'profile_security' %}">Login & Security</a>
+                    </li>
+                    
+                    <li class="{% if active_tab == 'addresses' %}active{% endif %}">
+                        <a href="{% url 'profile_address' %}">Your Addresses</a>
+                    </li>
+                    
+                    <li class="{% if active_tab == 'addresses' %}active{% endif %}">
+                        <a href="{% url 'logout' %}">LogOut</a>
+                    </li>
+                
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="profile-content">
+            
+            {% if active_tab == 'orders' %}
+                <h2>Your Orders</h2>
+                
+                {% for order in orders %}
+                    <section class="order-item-detail">
+                        <p class="order-id">Order #{{ order.id }}</p>
+                        <p class="order-status">Status: {{ order.status|default:"Shipped" }}</p>
+                        <a href="{% url 'order_details' order_id=order.id %}">View details</a>
+                    </section>
+                {% empty %}
+                    <p>You haven't placed any orders yet.</p>
+                {% endfor %}
+
+            {% elif active_tab == 'security' %}
+                <h2>Login & Security</h2>
+                
+                <section class="profile-picture-section">
+                    <h3>Change Profile Picture</h3>
+                    <div class="current-avatar-container">
+                        <img src="{{ request.user.profile.profile_image.url }}" alt="Current Avatar" class="avatar large-avatar">
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data" action="{% url 'change_profile_picture' %}">
+                        {% csrf_token %}
+                        
+                        <div class="image-upload-field">
+                            {{ form.profile_image }}
+                        </div>
+                        
+                        <button type="submit" class="button-primary save-image-button">Save New Image</button>
+                    </form>
+                </section>
+
+                <hr>
+                
+                <div class="info-block">
+                    <h4>Name:</h4>
+                    <p>{{ request.user.first_name }} {{ request.user.last_name }} <a href="#">Edit</a></p>
+                    <h4>Email:</h4>
+                    <p>{{ request.user.email }} <a href="#">Edit</a></p>
+                    <h4>Password:</h4>
+                    <p>******** <a href="#">Change Password</a></p>
+                </div>
+
+            {% elif active_tab == 'addresses' %}
+                <h2>Your Addresses</h2>
+                <p>Manage, add, and remove your saved shipping addresses here.</p>
+                
+            {% elif active_tab == 'payments' %}
+                <h2>Payment Options</h2>
+                <p>Manage credit cards and payment methods.</p>
+                
+            {% else %}
+                <h2>Your Account Dashboard</h2>
+                
+                <div class="card-grid">
+                    
+                    <a href="{% url 'my_orders' %}" class="profile-card">
+    <i class="icon-package">📦</i>
+    <h3>Your Orders</h3>
+    <p>Track, return, or buy things again.</p>
+</a>
+
+
+                    <a href="{% url 'profile_security' %}" class="profile-card">
+                        <i class="icon-lock">🔒</i>
+                        <h3>Login & Security</h3>
+                        <p>Edit login, name, and mobile number.</p>
+                    </a>
+
+                    <a href="{% url 'profile_address' %}" class="profile-card">
+                        <i class="icon-address">🏠</i>
+                        <h3>Your Addresses</h3>
+                        <p>Edit addresses for orders and gifts.</p>
+                    </a>
+
+                    <a href="/" class="profile-card">
+                        <i class="icon-card">💳</i>
+                        <h3>Payment Options</h3>
+                        <p>Manage credit cards and payment methods.</p>
+                    </a>
+                </div>
+                
+                <section class="order-history">
+                    <h3>Recent Activity</h3>
+                    <div class="order-item">
+                        <p class="order-id">Order #123456789</p>
+                        <p class="order-status">Delivered on Oct 1, 2025</p>
+                        <a href="{% url 'profile_dashboard' %}">View details</a>
+                    </div>
+                </section>
+            {% endif %}
+
+        </main>
+    </div>
+</body>
+</html>
